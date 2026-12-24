@@ -1,0 +1,64 @@
+{
+  "observed": {
+    "inventory_records": 3240,
+    "inventory_errors": 0,
+    "unique_messages": 3237,
+    "duplicate_files": 3,
+    "date_quality": {
+      "invalid": 1,
+      "missing": 1,
+      "ok": 3234,
+      "outlier": 1
+    },
+    "timezone_assumed": 0,
+    "first_date": "1999-12-13T10:19:00+00:00",
+    "last_date": "2002-03-25T23:13:29+00:00",
+    "months_with_messages": 28,
+    "mailboxes": {
+      "mailbox_01": 1194,
+      "mailbox_02": 1169,
+      "mailbox_03": 216,
+      "mailbox_04": 658
+    },
+    "participants": 2712,
+    "senders": 382,
+    "domains": 174,
+    "relationships": 8218,
+    "reciprocal_relationships": 386,
+    "replies": 840,
+    "forwards": 436,
+    "messages_without_subject": 107,
+    "distinct_normalized_subjects": 2429,
+    "distinct_subject_templates": 2231,
+    "recurring_normalized_subjects": 453,
+    "recurring_subject_templates": 472
+  },
+  "inferred": {
+    "threads": 2744,
+    "multi_message_threads": 367,
+    "threads_by_reconstruction_confidence": {
+      "high": 1412,
+      "low": 110,
+      "medium": 1222
+    },
+    "largest_thread_messages": 8,
+    "process_candidates": 95,
+    "candidates_by_kind": {
+      "recurring_subject_template": 37,
+      "repeated_body_template": 4,
+      "subject_term_family": 54
+    },
+    "candidates_by_confidence": {
+      "high": 4,
+      "low": 25,
+      "medium": 66
+    },
+    "possible_address_aliases": 53,
+    "possible_address_aliases_by_confidence": {
+      "low": 41,
+      "medium": 12
+    },
+    "addresses_merged": 0
+  },
+  "evidence_citations_checked": 81405
+}

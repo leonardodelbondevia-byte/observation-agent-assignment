@@ -1,0 +1,5 @@
+activity,low_minutes,base_minutes,high_minutes,estimate_type,justification
+triage,5,10,15,hypothesis,Identify exception meter period and volume
+validation,5,10,20,hypothesis,Check contract deal validity and coverage
+request_preparation,5,10,15,hypothesis,Prepare structured request for human review
+follow_up,5,10,20,hypothesis,Check replies pending actions and resolution evidence

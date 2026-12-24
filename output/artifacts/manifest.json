@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "analysis_and_manual": {
+      "data/analysis/opportunities.json": "2b417799a15deb6b598481b0be323354475445d3b0d7c850b88830e4fbca133e",
+      "data/analysis/cases.json": "a9d856555a7931e6f0ca965443fa0e1489767c97de04cfc70fef2881e8389dc6",
+      "data/analysis/manifest.json": "8e8ad6acec41e51254cf55a7b5023ab7841e380e5ebafb8fed6833b13cb2dda8",
+      "data/manual/effort_assumptions.csv": "54fafdf3c599c9b71cc21aa606a228d9caa2af8506b92d089abb8ae2de10d484"
+    },
+    "inventory_sha256": "08626ec9c2cbeb5ee2befb8037767ea0efc2ee3afaeb248e05b398fb5833ed2b",
+    "cited_raw_files": {
+      "mailbox_01/logistics/1035.": "7655e80a97dd42a827c9933057e1ee992cf8cd4d3341c94197a3e9c0a1316d46",
+      "mailbox_01/logistics/1038.": "9eda45f9cd39cbd5a755b8eae2d93f7ceae2c97c17b99e577e232d4259fa4e6b",
+      "mailbox_01/logistics/1090.": "0bf1c46cc4d1cdea93875dbfeb8ad57f48bd37cfb47cee819adaf7ee6ebe44f6",
+      "mailbox_01/logistics/1106.": "04240104e4fb59e37e48bae2ae456319e4e30886f295224d210927b27e1856b2",
+      "mailbox_01/logistics/1178.": "097778e0118a65c6985bfc948736dfc76a421574f000d1f7edf8ec634103d276",
+      "mailbox_01/logistics/1184.": "90b5be51b1df94e070b7ef4bf10d69778c92f690397fbe5c4e486c20ea8ad390",
+      "mailbox_01/logistics/1346.": "ca5c6f35a88fc32c8b17587a93c4311d4c638bb44dcf94de6ee110124b3366b0",
+      "mailbox_01/logistics/1499.": "af31d4474d047b39aa20c3402892e857f0e7a08cb3596fae068d5f8bd70f6b9d",
+      "mailbox_01/logistics/1506.": "6287b49552c7c85715833665ac6004fc83cca307c94408c69983da86816eda7f",
+      "mailbox_01/logistics/188.": "7940d798c5f686e5552c688ffb292a68795a789374006f83318154fba1d441f5",
+      "mailbox_01/logistics/1960.": "228ce3b82a54baf3e964de56246f44cc8c22feacfa787cc7644f6c588417e91d",
+      "mailbox_01/logistics/1961.": "c4e973789ed030fbdbea5b296fe1170146f2acf22e897704b63d805a121e7942",
+      "mailbox_01/logistics/1963.": "3b4fd909b5deb49e0f33efd5319cfa02ee71eb2940918e2603fd422e99fb676f",
+      "mailbox_01/logistics/1967.": "bd9f602597255ac5a8a4262664e03dc1de1513790210d48541a1fe8f0a3ea6ce",
+      "mailbox_01/logistics/1971.": "6496bbba925cdb0cf1fce3dc31d80156f99c986565d0f36f65f83f7965579de0",
+      "mailbox_01/logistics/1973.": "3d0e0909cbebe42b1600929233b9d8ae46cf622bfd66fd91383dfc367f90c96b",
+      "mailbox_01/logistics/1977.": "e2905f65beef6d1fb8631a5d2d3ac4ebfbe9a5d9ca8f00d9c4afb7dbdb7057e7",
+      "mailbox_01/logistics/1981.": "2e797e703dc34fec08210558bd47d6743bdf6544713449f5e094f102923424fc",
+      "mailbox_01/logistics/1985.": "5e3d3a437f867806cfb0da03a210ee05d992b8f5ab78e0cfe3edeecd87031a22",
+      "mailbox_01/logistics/1988.": "646810f28615ed8826cdbd191dafbeb70325abb7bc99f6745d63791a85829a18",
+      "mailbox_01/logistics/2002.": "a89758cbbad978a447bca4df261f540c6c11f6277ccc236305bd089a0a0a50fc",
+      "mailbox_01/logistics/2003.": "ae050f74b0aff04f0af3e844ae4bfdee2bd80ba03b6ffcf3a353fedb300f14a0",
+      "mailbox_01/logistics/2005.": "274094599762a989af2a34b30c885b483ccc66c646c0e6528b7aad80ae3cf81d",
+      "mailbox_01/logistics/2006.": "623b493c0d04fbb30cab491d7f83008a4a5debe875a727acfc9b79ea8171e84c",
+      "mailbox_01/logistics/2012.": "461185611692af8d39c3b95d21578f2419be23d75c1f7428d6513fbd7a7c49f3",
+      "mailbox_01/logistics/2013.": "c9aa0575283bb7e1ded4547ea39b1e761e3ace52c5b715a2080eb019978ad57b",
+      "mailbox_01/logistics/2014.": "bf246d945be9aba59d7656a72d5de5d813c61f9f094d7503bf9b4e3da34f561d",
+      "mailbox_01/logistics/2017.": "63fe6a80f9dc1d55c63853261b484ee5fe12af0b95529c97424a82337c1d5737",
+      "mailbox_01/logistics/2020.": "43421c4ba673ea02bfa78a13421ee30545d3d053dc08f97b0e64255db7697b65",
+      "mailbox_01/logistics/2024.": "24306f64d7db0d3551c4cf7a34a832c6e3a9dc42ed64262a381a7122b6f72b58",
+      "mailbox_01/logistics/2027.": "d08c693b53a8b83ec226b20a431332ee3d0bc9e25db330c1d00aa380df34d16c",
+      "mailbox_01/logistics/2033.": "5c2c65cde5b00c0c4aca7e4a1f851c2f11f83c4c02d6a697233c394f9b6fd179",
+      "mailbox_01/logistics/2034.": "3e38e4b0504bc7c362549409e4e138da0c420e9b10758c576b4ee403cd1d956a",
+      "mailbox_01/logistics/2036.": "8f7b4a62b917e78a9f345d30fa4fcbf14e5cb78c1821d14eee7f6992ab65d598",
+      "mailbox_01/logistics/2040.": "d73dcb120fb57dae2f256af40ae210c118e8093d1f221eda856d22fbb3a13b6c",
+      "mailbox_01/logistics/2045.": "d85f55815ca158309cbb994bd615e2881db3784ece78e882bf0bc12dcd201d7e",
+      "mailbox_01/logistics/29.": "58d663414018f7168a52a161e0f1232fc853a7bd659a3f5564efbb199dae0818",
+      "mailbox_01/logistics/85.": "97c337c6fce731ba88f75dd588053ba68a7042284c3fcb6bcb3e71e1b16181c7",
+      "mailbox_01/logistics/899.": "a27e193413e1617a9cad7575c70830a9e12522f81d092ff5ac1eca88dc2bda67"
+    },
+    "code": "c7b053b584300539",
+    "config": {
+      "schema_version": 1,
+      "selection": {
+        "rank_tiers": [
+          "quantified_monthly",
+          "quantified_window_only"
+        ],
+        "effort_status": "estimated",
+        "min_incidents": 3,
+        "min_validated_event_quotes": 3,
+        "rationale": {
+          "rank_tiers": "only opportunities whose effort the pipeline could estimate; recurring patterns carry no effort assumption and are never quantified",
+          "effort_status": "the hour and dollar figures in the package must exist in opportunities.json",
+          "min_incidents": "an artifact for repeated work needs more than an isolated case; 3 matches the pipeline's minimum recurrence for a subject template",
+          "min_validated_event_quotes": "the artifact must rest on verbatim quotes from event messages, checked against the raw files, not only on paths and Message-IDs",
+          "not_used": "dollar value is not a selection rule: every figure is an unvalidated hypothesis"
+        }
+      },
+      "artifacts_by_group": {
+        "uncovered_volume_and_writeoff": [
+          "sop",
+          "checklist"
+        ],
+        "contract_deal_coverage": [
+          "email_template",
+          "checklist"
+        ],
+        "allocation_measurement_reconciliation": [
+          "reconciliation_template",
+          "checklist"
+        ]
+      },
+      "default_artifacts": [
+        "checklist"
+      ],
+      "content_rules": [
+        "every number and every quote comes from the evidence package, through a recorded pointer",
+        "fixed template text contains no digit, names no owner, sets no deadline and states no existing policy",
+        "estimates appear only under a heading that calls them hypotheses",
+        "reviewer text appears only on lines or under headings that call it a reviewer assertion",
+        "no statement of a realized, proven or guaranteed saving"
+      ],
+      "forbidden_claims": [
+        "\\bproven sav",
+        "\\brealized sav",
+        "\\brealised sav",
+        "\\bguarantee",
+        "\\bROI\\b",
+        "\\breturn on investment\\b",
+        "\\b(?:will|would) save\\b",
+        "\\bsaves\\b",
+        "\\bsaved\\b"
+      ],
+      "negations": [
+        "no",
+        "not",
+        "none",
+        "never",
+        "nothing",
+        "without"
+      ]
+    },
+    "digest": "42da7084528351f3ebf61e7aae124cea509a06fdbae412f690b638997de27b31"
+  },
+  "outputs": {
+    "op-15ec59d214c4/checklist.md": "ab470c1ab19bfe0e501287a340147cf9b4202b7e90857a1ed9bc90ee5eb1df91",
+    "op-15ec59d214c4/checklist.trace.json": "f25704588fcd3474d4afdf5bbe94b49f6f98e98102cac861204fff51fd6a9453",
+    "op-15ec59d214c4/evidence_package.json": "ffa1d2c88945d1fc99d74dbc5b519729321e5a4645ae939166cf76c72d9fe465",
+    "op-15ec59d214c4/sop.md": "fc839f346c3311ddc128eb329a1ef135883f0ee317eafbdcbe2d212e1ace2ed9",
+    "op-15ec59d214c4/sop.trace.json": "b41ed68e9ceb56fca76d503623123d47a3ee5a1fd9fff01fd084c16b394be7bf",
+    "op-d0dcaf3a104b/checklist.md": "1bd83a79dbc23449be85e569b29c96bdb05b7c37426314ce34a25b07e1c4ef17",
+    "op-d0dcaf3a104b/checklist.trace.json": "6c9a175ba792e1789b6dee86944a3f60ade6953fa7d16edf8168c5aed762265d",
+    "op-d0dcaf3a104b/email_template.md": "543bfd0bf177b9607af523bbb597793dac1b7a7c0864bd5c44f2f0b52523ef4e",
+    "op-d0dcaf3a104b/email_template.trace.json": "18ec40387d467800132a9d116355468012f4a55a45a91bdf94a3e802792e908a",
+    "op-d0dcaf3a104b/evidence_package.json": "4ce686f42ecb76916d7ad9bbedd88b43518fb7a7a6c70dc2ec4895a4bc5fc088",
+    "op-dd59952ffae0/checklist.md": "bdf7925f6c72143355af15edfe282b06a6668b84bd5e99382d45fd504a83b0a4",
+    "op-dd59952ffae0/checklist.trace.json": "15852d3201437a465a449195e82787638b4dda4a5e7675aa4bb904139417c890",
+    "op-dd59952ffae0/evidence_package.json": "e3e3ebe6afd6d16bdc97c04a3d6ce772bcc3d7115c41a7289c8dc9012d89d978",
+    "op-dd59952ffae0/reconciliation_template.md": "eb2ed9502d5038cc924605baebf3bfa9c7cfe70db8055e62edae8dc240bba85a",
+    "op-dd59952ffae0/reconciliation_template.trace.json": "e02f27213146dcca8f9d2f0d59071bfb960f69446c46d7b5f103e8bb19c1e63d",
+    "selection.json": "9b001636ad77f91a878091dd0c2aca602b4e32dcf1fc77cbff8440903aabeb2c",
+    "validation.json": "7888065f76a1939af855bd05bb2d6457be2596205219b0fbe0792ed6e05bd09f"
+  }
+}

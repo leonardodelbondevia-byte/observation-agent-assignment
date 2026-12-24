@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light"><title>Observe · Process opportunities</title>
+  <link rel="stylesheet" href="/static/observe.css"><script src="/static/observe.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><a class="brand" href="/">Observation Agent <span>/ Observe</span></a><nav><a href="/">Original dashboard</a></nav></div></header>
+  <main class="wrap">
+    <section class="intro"><p class="eyebrow">FULL ARCHIVE · EVIDENCE-LED ANALYSIS</p><h1>Process opportunities</h1><p>Recurring operational work identified in the published Observe run. Estimates are hypotheses, not validated savings.</p></section>
+    <section id="kpis" class="kpis" aria-live="polite"><div class="loading">Loading published results…</div></section>
+    <section class="panel"><div class="section-head"><div><p class="eyebrow">RANKED WORK</p><h2>Opportunities</h2><p class="muted">Select an opportunity to inspect its evidence, bottlenecks and draft.</p></div><div class="filters"><input id="search" type="search" placeholder="Search processes…" aria-label="Search processes"><select id="confidence" aria-label="Filter by confidence"><option value="">All confidence</option><option>high</option><option>medium</option><option>low</option></select><select id="frequency" aria-label="Filter by frequency"><option value="">All frequency</option><option value="sustained">Sustained</option><option value="sparse">Sparse</option></select></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Process</th><th>Confidence</th><th>Occurrences</th><th>Hours / month</th><th>USD / month</th></tr></thead><tbody id="opportunities"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></section>
+    <section id="detail" class="panel detail" hidden></section>
+    <section class="panel methodology"><p class="eyebrow">HOW TO READ THIS</p><h2>Methodology & limitations</h2><p>Monthly effort and dollar values are estimates based on assumed minutes per occurrence and a rate of US$85/hour. They are not measured time savings, and no savings have been proven in operation. Occurrence counts are grounded in validated evidence; some messages may be shared across opportunities.</p><p id="coverage-note" class="muted"></p></section>
+    <footer>Read-only view · source: <code>output/observe/</code> · generated from the published run manifest.</footer>
+  </main>
+</body></html>

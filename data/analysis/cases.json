@@ -1,0 +1,4249 @@
+{
+  "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+  "cases": [
+    {
+      "case_id": "bammel_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Bammel HPL - Meter [METER_ID]",
+      "primary_group": "allocation_measurement_reconciliation",
+      "manual": {
+        "exception_type": "measurement_discrepancy_and_writeoff",
+        "documented_issue": "13,043 MMBtu, reported in parentheses, were booked to Strangers Gas; Transco had allocated a different amount and would not revise February due to the six-month limitation period.",
+        "requested_action": "Set up a deal and obtain approval to write off the volumes to Unaccounted for Gas.",
+        "outcome": "writeoff_requested_approval_not_confirmed",
+        "automation_potential": "compare_meter_and_pipeline_allocations; detect_claim_deadline; consolidate_volumes; prepare_writeoff_request; track_approval",
+        "evidence_status": "request_and_explanation"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1961.;mailbox_01/logistics/1963.",
+      "outcome_review": {
+        "outcome": "writeoff_requested_approval_not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1961.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1961.",
+          "message_id": "<5323810.1075854316513.JavaMail.evans@thyme>",
+          "thread_id": "t-20c7856e61c7",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1963.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1963.",
+          "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+          "thread_id": "t-20c7856e61c7",
+          "role": "event",
+          "restates_cited_messages": [
+            "mailbox_01/logistics/1961."
+          ]
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1961.",
+              "message_id": "<5323810.1075854316513.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1963.",
+              "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 15,
+              "end": 21,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1963.",
+              "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 572,
+              "end": 578,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1963.",
+              "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 844,
+              "end": 850,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1963.",
+              "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1029,
+              "end": 1035,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "13,043",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1961.",
+              "message_id": "<5323810.1075854316513.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 981,
+              "end": 987,
+              "text": "13,043",
+              "in_quoted_text": false
+            },
+            {
+              "path": "mailbox_01/logistics/1963.",
+              "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2044,
+              "end": 2050,
+              "text": "13,043",
+              "in_quoted_text": true
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "February",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "13,043",
+          "manual_value_mmbtu": 13043.0,
+          "comparison": "conflict",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1961.",
+              "message_id": "<5323810.1075854316513.JavaMail.evans@thyme>",
+              "record_id": "ex-c11d9b3312be",
+              "total_volume_mmbtu": 577.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [
+        {
+          "path": "mailbox_01/logistics/1963.",
+          "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+          "record_id": "ex-4164f3713701",
+          "total_volume_mmbtu": 577.0
+        }
+      ],
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "volume_conflict: 13,043 MMBtu"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1961.",
+        "mailbox_01/logistics/1963."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "brown_common_point_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Brown Common Point - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "missing_deal_or_writeoff_approval",
+        "documented_issue": "203 MMBtu across several flow dates from March 1999 through July 2000 were booked to Strangers Gas.",
+        "requested_action": "Provide a deal to record the volumes or approve write-off to Unaccounted for Gas.",
+        "outcome": "not_confirmed",
+        "automation_potential": "extract_meter_period_and_volume; detect_missing_deal; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1346.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1346.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1346.",
+          "message_id": "<15252818.1075854136881.JavaMail.evans@thyme>",
+          "thread_id": "t-7898d9eeb78a",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1346.",
+              "message_id": "<15252818.1075854136881.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "203",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1346.",
+              "message_id": "<15252818.1075854136881.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 284,
+              "end": 287,
+              "text": "203",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "March 19",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "July 20",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "203",
+          "manual_value_mmbtu": 203.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1346.",
+              "message_id": "<15252818.1075854136881.JavaMail.evans@thyme>",
+              "record_id": "ex-7bd1b32b2e6e",
+              "total_volume_mmbtu": 203.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1346."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "butane_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Butane Plant Neches - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "missing_deal",
+        "documented_issue": "3,962 MMBtu flowed on September 5 and 6, 1999 without a deal at the meter in the adjacent months; volumes were booked to Strangers Gas.",
+        "requested_action": "Provide a deal or approve write-off to Unaccounted for Gas.",
+        "outcome": "not_confirmed",
+        "automation_potential": "extract_meter_period_and_volume; detect_missing_deal; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1988.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1988.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1988.",
+          "message_id": "<16987616.1075854317126.JavaMail.evans@thyme>",
+          "thread_id": "t-d4a96834f4f9",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1988.",
+              "message_id": "<16987616.1075854317126.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "3,962",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1988.",
+              "message_id": "<16987616.1075854317126.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 83,
+              "end": 88,
+              "text": "3,962",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "September 5 and 6, 1999",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "3,962",
+          "manual_value_mmbtu": 3962.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1988.",
+              "message_id": "<16987616.1075854317126.JavaMail.evans@thyme>",
+              "record_id": "ex-9690b02a145a",
+              "total_volume_mmbtu": 3962.0,
+              "total_basis": "stated"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1988."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "crow_oconnor_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Crow O'Connor - Meter [METER_ID]",
+      "primary_group": "allocation_measurement_reconciliation",
+      "manual": {
+        "exception_type": "allocation_and_deal_setup",
+        "documented_issue": "Volumes were booked to Strangers Gas; a new deal and accounting arrangement were needed.",
+        "requested_action": "Create deal, associate transport contract, reallocate meter, and redraft invoice.",
+        "outcome": "reallocation_confirmed_invoice_followup_not_confirmed",
+        "automation_potential": "validate_deal_contract; coordinate_reallocation; track_invoice_followup",
+        "evidence_status": "multi_message_history"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1090.;mailbox_01/logistics/1184.;mailbox_01/logistics/1106.",
+      "outcome_review": {
+        "outcome": "reallocation_confirmed_invoice_followup_not_confirmed",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1090.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1090.",
+          "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+          "thread_id": "t-5601ed783450",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1184.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1184.",
+          "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+          "thread_id": "t-efa361803151",
+          "role": "event",
+          "restates_cited_messages": [
+            "mailbox_01/logistics/1090."
+          ]
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1106.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1106.",
+          "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+          "thread_id": "t-d87ea85a21b7",
+          "role": "restatement",
+          "restates_cited_messages": [
+            "mailbox_01/logistics/1090."
+          ]
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1090.",
+              "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 43,
+              "end": 47,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1090.",
+              "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 67,
+              "end": 71,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1090.",
+              "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 794,
+              "end": 798,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 969,
+              "end": 973,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1727,
+              "end": 1731,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2489,
+              "end": 2493,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2523,
+              "end": 2527,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2811,
+              "end": 2815,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 3761,
+              "end": 3765,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 4445,
+              "end": 4449,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 4469,
+              "end": 4473,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 5196,
+              "end": 5200,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 348,
+              "end": 352,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 625,
+              "end": 629,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 659,
+              "end": 663,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 947,
+              "end": 951,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1897,
+              "end": 1901,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2581,
+              "end": 2585,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2605,
+              "end": 2609,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1106.",
+              "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 3332,
+              "end": 3336,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1090.",
+        "mailbox_01/logistics/1184."
+      ],
+      "restatement_messages": [
+        "mailbox_01/logistics/1106."
+      ]
+    },
+    {
+      "case_id": "decker_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Decker Laureles Farm - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "new_meter_startup_flow",
+        "documented_issue": "18 MMBtu flowed on January 25, 2000 and was booked to Strangers Gas. The meter became effective on January 1, and the sender suggested startup may have caused the flow.",
+        "requested_action": "Obtain write-off approval and verify the cause of the startup flow.",
+        "outcome": "approval_not_confirmed",
+        "automation_potential": "detect_new_meter_startup_exception; validate_first_flow; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_request_with_proposed_cause"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2014.",
+      "outcome_review": {
+        "outcome": "approval_not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2014.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2014.",
+          "message_id": "<15473661.1075854317729.JavaMail.evans@thyme>",
+          "thread_id": "t-b62a3d7ad4f0",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2014.",
+              "message_id": "<15473661.1075854317729.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "18",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2014.",
+              "message_id": "<15473661.1075854317729.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 58,
+              "end": 60,
+              "text": "18",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "January 25, 2000",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "January 1",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "18",
+          "manual_value_mmbtu": 18.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2014."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "el_campo_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "El Campo / Shanghai Commonpoint - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "missing_deal",
+        "documented_issue": "2,164 MMBtu flowed during September 1999 with no deals attached and was booked to Strangers Gas.",
+        "requested_action": "Provide a deal for the volumes or approve write-off to Unaccounted for Gas.",
+        "outcome": "not_confirmed",
+        "automation_potential": "extract_daily_volumes; detect_missing_deal; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1985.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1985.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1985.",
+          "message_id": "<24914201.1075854317057.JavaMail.evans@thyme>",
+          "thread_id": "t-5c38e2df82ef",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1985.",
+              "message_id": "<24914201.1075854317057.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "2,164",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1985.",
+              "message_id": "<24914201.1075854317057.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1009,
+              "end": 1014,
+              "text": "2,164",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "September 19",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "2,164",
+          "manual_value_mmbtu": 2164.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1985.",
+              "message_id": "<24914201.1075854317057.JavaMail.evans@thyme>",
+              "record_id": "ex-6873a279c0c3",
+              "total_volume_mmbtu": 2164.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1985."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "enerfin_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Enerfin - Meter [METER_ID]",
+      "primary_group": "allocation_measurement_reconciliation",
+      "manual": {
+        "exception_type": "counterparty_allocation_and_deal_coverage",
+        "documented_issue": "October 6 and 19 flows were allocated to Strangers Gas or incorrectly assigned between ENA and Dynegy; deal extensions and separate allocation references were needed.",
+        "requested_action": "Correct ENA and Dynegy allocations, extend the relevant deals, and complete accounting arrangements.",
+        "outcome": "meter_reallocation_and_accounting_arrangement_confirmed_later_proration_reported",
+        "automation_potential": "compare_counterparty_schedules; validate_deal_coverage; detect_allocation_mismatch; prepare_correction; track_accounting_arrangement",
+        "evidence_status": "multi_message_history_partial_resolution"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1967.;mailbox_01/logistics/1971.;mailbox_01/logistics/1977.;mailbox_01/logistics/1981.;mailbox_01/logistics/2003.;mailbox_01/logistics/1960.",
+      "outcome_review": {
+        "outcome": "meter_reallocation_and_accounting_arrangement_confirmed_later_proration_reported",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1967.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1967.",
+          "message_id": "<5196243.1075854316646.JavaMail.evans@thyme>",
+          "thread_id": "t-9b202ecd4f23",
+          "role": "no_claim_evidence",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1971.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1971.",
+          "message_id": "<11063224.1075854316736.JavaMail.evans@thyme>",
+          "thread_id": "t-9b202ecd4f23",
+          "role": "no_claim_evidence",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1977.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1977.",
+          "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+          "thread_id": "t-762209c92064",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1981.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1981.",
+          "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+          "thread_id": "t-762209c92064",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/2003.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2003.",
+          "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+          "thread_id": "t-762209c92064",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1960.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1960.",
+          "message_id": "<11491916.1075854316490.JavaMail.evans@thyme>",
+          "thread_id": "t-de22579952ed",
+          "role": "no_claim_evidence",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1977.",
+              "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 18,
+              "end": 24,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1977.",
+              "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 527,
+              "end": 533,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1977.",
+              "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1116,
+              "end": 1122,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1977.",
+              "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1657,
+              "end": 1663,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1977.",
+              "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1942,
+              "end": 1948,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1977.",
+              "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2471,
+              "end": 2477,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1977.",
+              "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2848,
+              "end": 2854,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 18,
+              "end": 24,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 463,
+              "end": 469,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1009,
+              "end": 1015,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1598,
+              "end": 1604,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2139,
+              "end": 2145,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2424,
+              "end": 2430,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2953,
+              "end": 2959,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1981.",
+              "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 3330,
+              "end": 3336,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 18,
+              "end": 24,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 185,
+              "end": 191,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 482,
+              "end": 488,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 965,
+              "end": 971,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1511,
+              "end": 1517,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2100,
+              "end": 2106,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2641,
+              "end": 2647,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2926,
+              "end": 2932,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 3455,
+              "end": 3461,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2003.",
+              "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 3832,
+              "end": 3838,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "October 6 and 19",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1977.",
+        "mailbox_01/logistics/1981.",
+        "mailbox_01/logistics/2003."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "four_square_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Four Square Gas - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "missing_deal_invoice_and_allocation_mismatch",
+        "documented_issue": "Four Square invoiced 1,654 units for May 2001 at 4.825, but no May deal was found in Unify and the gas was pathed to Strangers Gas. The supplier reported non-payment.",
+        "requested_action": "Confirm whether HPLC purchased the gas, identify the correct counterparty and deal, and reconcile the invoice and allocation.",
+        "outcome": "purchase_and_payment_status_unconfirmed",
+        "automation_potential": "match_invoice_to_deal; detect_missing_deal; compare_allocation_and_counterparty; prepare_reconciliation; track_payment",
+        "evidence_status": "unresolved_question"
+      },
+      "manual_source_paths": "mailbox_01/logistics/29.",
+      "outcome_review": {
+        "outcome": "purchase_and_payment_status_unconfirmed",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/29.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/29.",
+          "message_id": "<18508743.1075840432573.JavaMail.evans@thyme>",
+          "thread_id": "t-0ee737953c90",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/29.",
+              "message_id": "<18508743.1075840432573.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 188,
+              "end": 194,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "May 20",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "May",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/29."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "hoff_heller",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Hoff-Heller Unit 22",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "expired_contract",
+        "documented_issue": "36,085 MMBtu flowed after the purchase contract expired; volume booked to Strangers Gas.",
+        "requested_action": "Extend purchase contract, create a new deal and contract, or approve write-off.",
+        "outcome": "not_confirmed",
+        "automation_potential": "extract_volumes; validate_contract_period; classify; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2020.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2020.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2020.",
+          "message_id": "<1007009.1075854317870.JavaMail.evans@thyme>",
+          "thread_id": "t-641a0eb1c48b",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "36,085",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2020.",
+              "message_id": "<1007009.1075854317870.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 394,
+              "end": 400,
+              "text": "36,085",
+              "in_quoted_text": false
+            }
+          ]
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "36,085",
+          "manual_value_mmbtu": 36085.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2020.",
+              "message_id": "<1007009.1075854317870.JavaMail.evans@thyme>",
+              "record_id": "ex-7e5eb366a9b3",
+              "total_volume_mmbtu": 36085.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2020."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "hpl_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "HPL Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "missing_deal_and_historical_volume_coverage",
+        "documented_issue": "66,833 MMBtu for January through June 1999 were booked to Strangers Gas because no deal was available. The message also states that Deal [BUSINESS_ID] expired on December 31, 1999, a date inconsistent with the described production period.",
+        "requested_action": "Establish a valid deal for the historical volumes or obtain write-off authorization; verify the conflicting dates.",
+        "outcome": "deal_or_writeoff_not_confirmed",
+        "automation_potential": "extract_historical_volumes; detect_missing_deal; flag_date_inconsistency; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_request_with_date_inconsistency"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1973.",
+      "outcome_review": {
+        "outcome": "deal_or_writeoff_not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1973.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1973.",
+          "message_id": "<28840489.1075854316785.JavaMail.evans@thyme>",
+          "thread_id": "t-8f2891d69c74",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1973.",
+              "message_id": "<28840489.1075854316785.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "66,833",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1973.",
+              "message_id": "<28840489.1075854316785.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 710,
+              "end": 716,
+              "text": "66,833",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1973.",
+              "message_id": "<28840489.1075854316785.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 188,
+              "end": 194,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "January",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "June 19",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "December 31, 1999",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "66,833",
+          "manual_value_mmbtu": 66833.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1973."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "hughes_1_cmp",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Hughes #1 CMP",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "expired_transport_contract",
+        "documented_issue": "Gas continued flowing after the EOG transport contract expired; volumes booked to Strangers Gas.",
+        "requested_action": "Obtain a deal to purchase the volumes.",
+        "outcome": "not_confirmed",
+        "automation_potential": "extract_contract_and_period; detect_expiry; prepare_request; track_resolution",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2027.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2027.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2027.",
+          "message_id": "<22301080.1075854318028.JavaMail.evans@thyme>",
+          "thread_id": "t-3632aec8013f",
+          "role": "no_claim_evidence",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "inconclusive",
+      "support_reasons": [
+        "no_checkable_claims"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "hungerford_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Hungerford Grain - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "uncovered_verified_flow",
+        "documented_issue": "10 MMBtu flowed on June 16, 1999; Gas Measurement verified the flow and no deals were present for the adjacent months. The volume was booked to Strangers Gas.",
+        "requested_action": "Obtain approval to write off the volume to Unaccounted for Gas Loss.",
+        "outcome": "approval_not_confirmed",
+        "automation_potential": "validate_measurement; detect_missing_deal; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_writeoff_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2024.",
+      "outcome_review": {
+        "outcome": "approval_not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2024.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2024.",
+          "message_id": "<8745252.1075854317959.JavaMail.evans@thyme>",
+          "thread_id": "t-5f014b3253a9",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2024.",
+              "message_id": "<8745252.1075854317959.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "10",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2024.",
+              "message_id": "<8745252.1075854317959.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 41,
+              "end": 43,
+              "text": "10",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "June 16, 1999",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "10",
+          "manual_value_mmbtu": 10.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2024."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "masked_counterparty_m1_m2",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Masked counterparty - Meters [METER_ID] and [METER_ID]",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "contract_transition_and_missing_deal",
+        "documented_issue": "The [withheld] contract ended February 28, 2001; the replacement contract sent to the counterparty remained unsigned. May gas at meters [METER_ID] and [METER_ID] was placed on Strangers Gas, with no May deals identified and payment outstanding.",
+        "requested_action": "Confirm the purchasing counterparty and contract basis, establish the appropriate May deal, and reconcile the supplier payment.",
+        "outcome": "replacement_contract_unsigned_and_may_treatment_unconfirmed",
+        "automation_potential": "monitor_contract_execution; detect_contract_transition_gap; validate_counterparty; detect_missing_deal; track_invoice_and_payment",
+        "evidence_status": "request_and_proposed_solution"
+      },
+      "manual_source_paths": "mailbox_01/logistics/85.",
+      "outcome_review": {
+        "outcome": "replacement_contract_unsigned_and_may_treatment_unconfirmed",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/85.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/85.",
+          "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+          "thread_id": "t-f0182dda7944",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "low",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 37,
+              "end": 41,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 518,
+              "end": 522,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 646,
+              "end": 650,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1250,
+              "end": 1254,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2125,
+              "end": 2129,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "low",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 48,
+              "end": 52,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 529,
+              "end": 533,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 659,
+              "end": 663,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1263,
+              "end": 1267,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/85.",
+              "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2137,
+              "end": 2141,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "February 28, 2001",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "May",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "weak_match: meter [METER_ID]",
+        "weak_match: meter [METER_ID]"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/85."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "meter_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "HPL Meter [METER_ID]",
+      "primary_group": "allocation_measurement_reconciliation",
+      "manual": {
+        "exception_type": "incorrect_volume_allocation",
+        "documented_issue": "February and March 2000 volumes were incorrectly scheduled to the HPL Liquids contract; some volume was temporarily moved to Strangers Gas.",
+        "requested_action": "Correct both months' allocations; commercial and legal confirmation was still pending.",
+        "outcome": "commercial_decision_pending",
+        "automation_potential": "detect_allocation_mismatch; compare_meter_and_contract; prepare_correction_request; track_approval",
+        "evidence_status": "request_and_pending_update"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1035.;mailbox_01/logistics/1038.",
+      "outcome_review": {
+        "outcome": "commercial_decision_pending",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1035.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1035.",
+          "message_id": "<14260224.1075854129591.JavaMail.evans@thyme>",
+          "thread_id": "t-8557abd69b6f",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1038.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1038.",
+          "message_id": "<245545.1075854129658.JavaMail.evans@thyme>",
+          "thread_id": "t-8557abd69b6f",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1035.",
+              "message_id": "<14260224.1075854129591.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 30,
+              "end": 34,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1035.",
+              "message_id": "<14260224.1075854129591.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 509,
+              "end": 513,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1035.",
+              "message_id": "<14260224.1075854129591.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 536,
+              "end": 540,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1035.",
+              "message_id": "<14260224.1075854129591.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1066,
+              "end": 1070,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1035.",
+              "message_id": "<14260224.1075854129591.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1248,
+              "end": 1252,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1038.",
+              "message_id": "<245545.1075854129658.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 30,
+              "end": 34,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1038.",
+              "message_id": "<245545.1075854129658.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 518,
+              "end": 522,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1038.",
+              "message_id": "<245545.1075854129658.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 545,
+              "end": 549,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1038.",
+              "message_id": "<245545.1075854129658.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1075,
+              "end": 1079,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1038.",
+              "message_id": "<245545.1075854129658.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1257,
+              "end": 1261,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "February",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "March 20",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1035.",
+        "mailbox_01/logistics/1038."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "mt_belvieu_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Mt. Belvieu-Trident NGL - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "isolated_uncovered_flow",
+        "documented_issue": "15 MMBtu flowed on May 31, 2000 and was booked to Strangers Gas; this was the only flow reported for the meter during the stated period.",
+        "requested_action": "Obtain approval to write off the volume to Unaccounted for Gas.",
+        "outcome": "approval_not_confirmed",
+        "automation_potential": "detect_uncovered_flow; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_writeoff_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2006.",
+      "outcome_review": {
+        "outcome": "approval_not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2006.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2006.",
+          "message_id": "<16788060.1075854317541.JavaMail.evans@thyme>",
+          "thread_id": "t-85461b48161f",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2006.",
+              "message_id": "<16788060.1075854317541.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "15",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2006.",
+              "message_id": "<16788060.1075854317541.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 47,
+              "end": 49,
+              "text": "15",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "May 31, 2000",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "15",
+          "manual_value_mmbtu": 15.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2006."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "pasadena_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Pasadena Plant Phillips HPL - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "missing_deal",
+        "documented_issue": "1,613 MMBtu flowed on November 10 and 11, 1999 without a deal at the meter in the adjacent months; volumes were booked to Strangers Gas.",
+        "requested_action": "Provide a deal or approve write-off to Unaccounted for Gas.",
+        "outcome": "not_confirmed",
+        "automation_potential": "extract_meter_period_and_volume; detect_missing_deal; prepare_writeoff_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2013.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2013.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2013.",
+          "message_id": "<10214788.1075854317706.JavaMail.evans@thyme>",
+          "thread_id": "t-d75527ff9bf7",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2013.",
+              "message_id": "<10214788.1075854317706.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "1,613",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2013.",
+              "message_id": "<10214788.1075854317706.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 90,
+              "end": 95,
+              "text": "1,613",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "November 10 and 11, 1999",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "1,613",
+          "manual_value_mmbtu": 1613.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2013."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "rusk_lone_star",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Rusk D/P - Lone Star HPL",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "partial_deal_coverage",
+        "documented_issue": "30,287 MMBtu flowed across periods only partially covered by three deals.",
+        "requested_action": "Extend some or all deals, create a new deal, or approve write-off.",
+        "outcome": "not_confirmed",
+        "automation_potential": "compare_deal_periods; detect_coverage_gaps; prepare_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2012.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2012.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2012.",
+          "message_id": "<30724065.1075854317684.JavaMail.evans@thyme>",
+          "thread_id": "t-23d4dd2cd033",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "30,287",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2012.",
+              "message_id": "<30724065.1075854317684.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 351,
+              "end": 357,
+              "text": "30,287",
+              "in_quoted_text": false
+            }
+          ]
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "30,287",
+          "manual_value_mmbtu": 30287.0,
+          "comparison": "conflict",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2012.",
+              "message_id": "<30724065.1075854317684.JavaMail.evans@thyme>",
+              "record_id": "ex-838ef425320c",
+              "total_volume_mmbtu": 16529.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "volume_conflict: 30,287 MMBtu"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2012."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "sarco_lateral_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Sarco Lateral - Meter [METER_ID]",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "missing_or_inconsistent_deal_and_nomination",
+        "documented_issue": "No initial deal, later period inconsistency for deal [BUSINESS_ID], and subsequent flow without nomination.",
+        "requested_action": "Create and associate valid deal, correct periods, and address later flow.",
+        "outcome": "deal_[BUSINESS_ID]_created_later_period_correction_not_confirmed",
+        "automation_potential": "maintain_meter_history; validate_periods; detect_flow_without_nomination; track_resolution",
+        "evidence_status": "multi_period_history"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1090.;mailbox_01/logistics/1184.;mailbox_01/logistics/1506.;mailbox_01/logistics/1178.",
+      "outcome_review": {
+        "outcome": "deal_[BUSINESS_ID]_created_later_period_correction_not_confirmed",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1090.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1090.",
+          "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+          "thread_id": "t-5601ed783450",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1184.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1184.",
+          "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+          "thread_id": "t-efa361803151",
+          "role": "event",
+          "restates_cited_messages": [
+            "mailbox_01/logistics/1090."
+          ]
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1506.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1506.",
+          "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+          "thread_id": "t-7570d5a460dc",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/1178.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1178.",
+          "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+          "thread_id": "t-29380731e005",
+          "role": "event",
+          "restates_cited_messages": [
+            "mailbox_01/logistics/1090."
+          ]
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1090.",
+              "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 52,
+              "end": 56,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1090.",
+              "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 260,
+              "end": 264,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1090.",
+              "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 321,
+              "end": 325,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1090.",
+              "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1141,
+              "end": 1145,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 654,
+              "end": 658,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 929,
+              "end": 933,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1077,
+              "end": 1081,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1736,
+              "end": 1740,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 3809,
+              "end": 3813,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 4454,
+              "end": 4458,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 4662,
+              "end": 4666,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 4723,
+              "end": 4727,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 5543,
+              "end": 5547,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 17,
+              "end": 21,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 57,
+              "end": 61,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 210,
+              "end": 214,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 256,
+              "end": 260,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 493,
+              "end": 497,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 538,
+              "end": 542,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 694,
+              "end": 698,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 16,
+              "end": 20,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 126,
+              "end": 130,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 785,
+              "end": 789,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2858,
+              "end": 2862,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 3503,
+              "end": 3507,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 3711,
+              "end": 3715,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 3772,
+              "end": 3776,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 4592,
+              "end": 4596,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 17,
+              "end": 23,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 243,
+              "end": 249,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 687,
+              "end": 693,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1162,
+              "end": 1168,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1401,
+              "end": 1407,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1184.",
+              "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 2149,
+              "end": 2155,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 699,
+              "end": 705,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 211,
+              "end": 217,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 450,
+              "end": 456,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1178.",
+              "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1198,
+              "end": 1204,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "outcome",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1506.",
+              "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 229,
+              "end": 235,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1090.",
+        "mailbox_01/logistics/1178.",
+        "mailbox_01/logistics/1184.",
+        "mailbox_01/logistics/1506."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "south_katy",
+      "finding_type": "reviewer_assertion",
+      "case_name": "South Katy Gas Unit #2",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "historical_and_future_coverage_gap",
+        "documented_issue": "September and October volumes lacked confirmed coverage; deal [BUSINESS_ID] was also nearing expiry while gas continued flowing.",
+        "requested_action": "Regularize historical volumes and extend or replace the deal for future production.",
+        "outcome": "renegotiation_pending",
+        "automation_potential": "detect_historical_gap; monitor_upcoming_expiry; track_dependencies",
+        "evidence_status": "request_and_pending_reply"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2036.;mailbox_01/logistics/2040.",
+      "outcome_review": {
+        "outcome": "renegotiation_pending",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2036.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2036.",
+          "message_id": "<25383139.1075854318229.JavaMail.evans@thyme>",
+          "thread_id": "t-e64b00edf283",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/2040.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2040.",
+          "message_id": "<7558194.1075854318319.JavaMail.evans@thyme>",
+          "thread_id": "t-e64b00edf283",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2036.",
+              "message_id": "<25383139.1075854318229.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 379,
+              "end": 385,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2036.",
+              "message_id": "<25383139.1075854318229.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 603,
+              "end": 609,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2036.",
+              "message_id": "<25383139.1075854318229.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1110,
+              "end": 1116,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2036.",
+              "message_id": "<25383139.1075854318229.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1199,
+              "end": 1205,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2040.",
+              "message_id": "<7558194.1075854318319.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 807,
+              "end": 813,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2040.",
+              "message_id": "<7558194.1075854318319.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1031,
+              "end": 1037,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2040.",
+              "message_id": "<7558194.1075854318319.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1538,
+              "end": 1544,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2040.",
+              "message_id": "<7558194.1075854318319.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 1627,
+              "end": 1633,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "September",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "October",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2036.",
+        "mailbox_01/logistics/2040."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "southern_union_lockhart",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Southern Union - Lockhart",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "expired_deal",
+        "documented_issue": "16 MMBtu flowed after deal [BUSINESS_ID] expired; volume booked to Strangers Gas.",
+        "requested_action": "Extend existing deal, create a new deal, or approve write-off.",
+        "outcome": "not_confirmed",
+        "automation_potential": "extract_and_validate; classify; prepare_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2005.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2005.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2005.",
+          "message_id": "<5255670.1075854317519.JavaMail.evans@thyme>",
+          "thread_id": "t-3ff03ade6a40",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "16",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2005.",
+              "message_id": "<5255670.1075854317519.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 58,
+              "end": 60,
+              "text": "16",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2005.",
+              "message_id": "<5255670.1075854317519.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 98,
+              "end": 104,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2005.",
+              "message_id": "<5255670.1075854317519.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 261,
+              "end": 267,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "16",
+          "manual_value_mmbtu": 16.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2005."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "tatton_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Tatton Central Point - Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "missing_deal_and_tracking_setup",
+        "documented_issue": "9 MMBtu flowed on August 1, 1999 and was booked to Strangers Gas. A later message says meter [METER_ID] was added to deal [BUSINESS_ID] without deal volume so Volume Management could assign a Track ID.",
+        "requested_action": "Assign the Track ID and resolve the historical volume through a valid deal or approved write-off.",
+        "outcome": "tracking_setup_confirmed_final_volume_resolution_not_confirmed",
+        "automation_potential": "detect_missing_deal; match_meter_to_deal; prepare_tracking_request; verify_volume_resolution",
+        "evidence_status": "request_and_followup"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2033.;mailbox_01/logistics/188.",
+      "outcome_review": {
+        "outcome": "tracking_setup_confirmed_final_volume_resolution_not_confirmed",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2033.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2033.",
+          "message_id": "<25339808.1075854318162.JavaMail.evans@thyme>",
+          "thread_id": "t-de6f21f1abce",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/188.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/188.",
+          "message_id": "<16011811.1075840436723.JavaMail.evans@thyme>",
+          "thread_id": "t-908dc7515bb6",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2033.",
+              "message_id": "<25339808.1075854318162.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/188.",
+              "message_id": "<16011811.1075840436723.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 19,
+              "end": 25,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "9",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2033.",
+              "message_id": "<25339808.1075854318162.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 35,
+              "end": 36,
+              "text": "9",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/188.",
+              "message_id": "<16011811.1075840436723.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 5,
+              "end": 10,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "August 1, 1999",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "9",
+          "manual_value_mmbtu": 9.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/188.",
+        "mailbox_01/logistics/2033."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "teco_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "TECO Gas Processing - Meter [METER_ID]",
+      "primary_group": "recurring_accounting_process",
+      "manual": {
+        "exception_type": "recurring_undocumented_accounting_arrangement",
+        "documented_issue": "Monthly TECO purchase and sale adjustments had occurred for years without an adequately documented arrangement, complicating deal representation in Sitara and Unify. May 2000 purchase was temporarily allocated to Strangers Gas pending deal details.",
+        "requested_action": "Identify the correct purchase and sale deals, allocate the May 2000 transaction correctly, and clarify the contractual documentation.",
+        "outcome": "deal_details_and_final_allocation_not_confirmed",
+        "automation_potential": "reconcile_monthly_purchase_and_sale; detect_missing_deal; validate_contract_mapping; prepare_accounting_adjustment; track_documentation",
+        "evidence_status": "recurring_process_description_and_pending_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1626.",
+      "outcome_review": {
+        "outcome": "deal_details_and_final_allocation_not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1626.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1626.",
+          "message_id": "<16593277.1075854308659.JavaMail.evans@thyme>",
+          "thread_id": "t-c8bd33459471",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "low",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1626.",
+              "message_id": "<16593277.1075854308659.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 36,
+              "end": 40,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1626.",
+              "message_id": "<16593277.1075854308659.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 818,
+              "end": 822,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1626.",
+              "message_id": "<16593277.1075854308659.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2052,
+              "end": 2056,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1626.",
+              "message_id": "<16593277.1075854308659.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 2985,
+              "end": 2989,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/1626.",
+              "message_id": "<16593277.1075854308659.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 3394,
+              "end": 3398,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "May 20",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "weak_match: meter [METER_ID]"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1626."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texaco_fee",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Texaco Fee c/P",
+      "primary_group": "allocation_measurement_reconciliation",
+      "manual": {
+        "exception_type": "terminated_contract",
+        "documented_issue": "1,517 MMBtu from December 1999 through March 2000 remained booked to Strangers Gas after the previous contract and deal terminated.",
+        "requested_action": "Create a new deal or approve write-off.",
+        "outcome": "volume_transfer_confirmed_writeoff_completion_not_confirmed",
+        "automation_potential": "extract_volumes; validate_contract; prepare_request; verify_resolution",
+        "evidence_status": "request_and_reply"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2034.;mailbox_01/logistics/2045.",
+      "outcome_review": {
+        "outcome": "volume_transfer_confirmed_writeoff_completion_not_confirmed",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2034.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2034.",
+          "message_id": "<13305199.1075854318185.JavaMail.evans@thyme>",
+          "thread_id": "t-c4d6593ae73a",
+          "role": "event",
+          "restates_cited_messages": []
+        },
+        {
+          "cited_path": "mailbox_01/logistics/2045.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2045.",
+          "message_id": "<23156789.1075854318430.JavaMail.evans@thyme>",
+          "thread_id": "t-c4d6593ae73a",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "1,517",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2034.",
+              "message_id": "<13305199.1075854318185.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 352,
+              "end": 357,
+              "text": "1,517",
+              "in_quoted_text": false
+            },
+            {
+              "path": "mailbox_01/logistics/2045.",
+              "message_id": "<23156789.1075854318430.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 27,
+              "end": 32,
+              "text": "1,517",
+              "in_quoted_text": false
+            },
+            {
+              "path": "mailbox_01/logistics/2045.",
+              "message_id": "<23156789.1075854318430.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 716,
+              "end": 721,
+              "text": "1,517",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "December 19",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "March 20",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "1,517",
+          "manual_value_mmbtu": 1517.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2034.",
+        "mailbox_01/logistics/2045."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texas_city_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Texas City Marathon Oil HPL - Meter [METER_ID]",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "deal_coverage_gap",
+        "documented_issue": "1,075 MMBtu flowed in May 2000. Deal [BUSINESS_ID] covered April and resumed June 13, leaving a coverage gap from May 1 through June 12.",
+        "requested_action": "Extend Deal [BUSINESS_ID], create a new deal, or obtain write-off approval.",
+        "outcome": "not_confirmed",
+        "automation_potential": "compare_deal_effective_periods; detect_coverage_gap; prepare_extension_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2017.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2017.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2017.",
+          "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+          "thread_id": "t-569cc2a68d4c",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2017.",
+              "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "1,075",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2017.",
+              "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 226,
+              "end": 231,
+              "text": "1,075",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2017.",
+              "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 239,
+              "end": 245,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2017.",
+              "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 478,
+              "end": 484,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "May 20",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "April",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "June 13",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "May 1",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "June 12",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "1,075",
+          "manual_value_mmbtu": 1075.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2017.",
+              "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+              "record_id": "ex-3642fece56fa",
+              "total_volume_mmbtu": 1075.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2017."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texoma_gsu_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Texoma D/P - GSU HPL Meter [METER_ID]",
+      "primary_group": "uncovered_volume_and_writeoff",
+      "manual": {
+        "exception_type": "unresolved_historical_volume",
+        "documented_issue": "1,703 MMBtu flowed on January 5, 1999 and was booked to Strangers Gas.",
+        "requested_action": "Obtain approval to write off the volume to Unaccounted for Gas Loss.",
+        "outcome": "approval_not_confirmed",
+        "automation_potential": "extract_meter_date_and_volume; prepare_writeoff_request; track_signed_approval",
+        "evidence_status": "direct_writeoff_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/1499.",
+      "outcome_review": {
+        "outcome": "approval_not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/1499.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/1499.",
+          "message_id": "<24627055.1075854140391.JavaMail.evans@thyme>",
+          "thread_id": "t-1b617106617b",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1499.",
+              "message_id": "<24627055.1075854140391.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "1,703",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/1499.",
+              "message_id": "<24627055.1075854140391.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 49,
+              "end": 54,
+              "text": "1,703",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "January 5, 1999",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "1,703",
+          "manual_value_mmbtu": 1703.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1499.",
+              "message_id": "<24627055.1075854140391.JavaMail.evans@thyme>",
+              "record_id": "ex-ca8ff4ee4f81",
+              "total_volume_mmbtu": 1703.0,
+              "total_basis": "stated"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/1499."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texoma_tejas_m1",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Texoma-Tejas HPL - Meter [METER_ID]",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "expired_deal",
+        "documented_issue": "11,980 MMBtu flowed from January 1 to 4, 2000 after Deal [BUSINESS_ID] expired on December 31, 1999; volumes were booked to Strangers Gas.",
+        "requested_action": "Extend Deal [BUSINESS_ID], create a new deal, or obtain write-off approval.",
+        "outcome": "not_confirmed",
+        "automation_potential": "monitor_deal_expiry; compare_flow_and_deal_dates; prepare_extension_or_writeoff_request; track_approval",
+        "evidence_status": "direct_request"
+      },
+      "manual_source_paths": "mailbox_01/logistics/2002.",
+      "outcome_review": {
+        "outcome": "not_confirmed",
+        "claims_completion": false,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/2002.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/2002.",
+          "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+          "thread_id": "t-5b127bce91c9",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2002.",
+              "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 11,
+              "end": 17,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "volume_mmbtu",
+          "claimed": "11,980",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2002.",
+              "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 259,
+              "end": 265,
+              "text": "11,980",
+              "in_quoted_text": false
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_own_text",
+          "confidence": "high",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/2002.",
+              "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 273,
+              "end": 279,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/2002.",
+              "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 480,
+              "end": 486,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "January 1 to 4, 2000",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "December 31, 1999",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [
+        {
+          "manual_value": "11,980",
+          "manual_value_mmbtu": 11980.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2002.",
+              "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+              "record_id": "ex-7fcdbeb317cc",
+              "total_volume_mmbtu": 11980.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "quoted_flows_excluded": [],
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/2002."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "wellhead_meters_m1_m2",
+      "finding_type": "reviewer_assertion",
+      "case_name": "Wellhead Meters [METER_ID] and [METER_ID]",
+      "primary_group": "contract_deal_coverage",
+      "manual": {
+        "exception_type": "deal_effective_date_and_missing_coverage",
+        "documented_issue": "Meter [METER_ID] began flowing one day before Deal [BUSINESS_ID] became effective; the deal was extended to cover February 10. Meter [METER_ID] had February flow despite Deal [BUSINESS_ID] covering only January, and was temporarily placed on Strangers Gas pending contract review.",
+        "requested_action": "Validate deal effective dates against meter flow, establish valid coverage for meter [METER_ID], and arrange the required accounting treatment.",
+        "outcome": "meter_[METER_ID]_extension_confirmed_meter_[METER_ID]_pending",
+        "automation_potential": "compare_flow_and_deal_effective_dates; detect_missing_coverage; prepare_extension_request; track_accounting_arrangement",
+        "evidence_status": "two_meter_exceptions_one_corrected_one_pending"
+      },
+      "manual_source_paths": "mailbox_01/logistics/899.",
+      "outcome_review": {
+        "outcome": "meter_[METER_ID]_extension_confirmed_meter_[METER_ID]_pending",
+        "claims_completion": true,
+        "machine_verified": false,
+        "note": "The outcome is the reviewer's assertion. No completed action is inferred from it."
+      },
+      "citations": [
+        {
+          "cited_path": "mailbox_01/logistics/899.",
+          "resolved": true,
+          "resolution": "exact",
+          "path": "mailbox_01/logistics/899.",
+          "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+          "thread_id": "t-c5c65506dd05",
+          "role": "event",
+          "restates_cited_messages": []
+        }
+      ],
+      "claim_checks": [
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "low",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 7,
+              "end": 11,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 31,
+              "end": 35,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 916,
+              "end": 920,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 963,
+              "end": 967,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1292,
+              "end": 1296,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1535,
+              "end": 1539,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "meter",
+          "claimed": "[METER_ID]",
+          "source_field": "case_name",
+          "label": "meter",
+          "result": "found_own_text",
+          "confidence": "low",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "subject",
+              "start": 19,
+              "end": 23,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "own_text",
+              "start": 122,
+              "end": 126,
+              "text": "[METER_ID]",
+              "in_quoted_text": false,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 928,
+              "end": 932,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1131,
+              "end": 1135,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1304,
+              "end": 1308,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            },
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1789,
+              "end": 1793,
+              "text": "[METER_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_quoted_only",
+          "confidence": "low",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1554,
+              "end": 1560,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "identifier",
+          "claimed": "[BUSINESS_ID]",
+          "source_field": "documented_issue",
+          "label": "deal",
+          "result": "found_quoted_only",
+          "confidence": "low",
+          "evidence": [
+            {
+              "path": "mailbox_01/logistics/899.",
+              "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+              "field": "body",
+              "start": 1808,
+              "end": 1814,
+              "text": "[BUSINESS_ID]",
+              "in_quoted_text": true,
+              "text_status": "masked_commercial"
+            }
+          ]
+        },
+        {
+          "claim_type": "date",
+          "claimed": "February 10",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "February",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        },
+        {
+          "claim_type": "date",
+          "claimed": "January",
+          "source_field": "documented_issue",
+          "label": null,
+          "result": "not_checked",
+          "confidence": null,
+          "evidence": [],
+          "note": "dates are not checked in this schema version"
+        }
+      ],
+      "volumes": [],
+      "quoted_flows_excluded": [],
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "weak_match: meter [METER_ID]",
+        "weak_match: meter [METER_ID]",
+        "found_quoted_only: identifier [BUSINESS_ID]",
+        "found_quoted_only: identifier [BUSINESS_ID]"
+      ],
+      "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+      "event_messages": [
+        "mailbox_01/logistics/899."
+      ],
+      "restatement_messages": []
+    }
+  ]
+}

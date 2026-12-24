@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "selection_rules": {
+    "rank_tiers": [
+      "quantified_monthly",
+      "quantified_window_only"
+    ],
+    "effort_status": "estimated",
+    "min_incidents": 3,
+    "min_validated_event_quotes": 3,
+    "rationale": {
+      "rank_tiers": "only opportunities whose effort the pipeline could estimate; recurring patterns carry no effort assumption and are never quantified",
+      "effort_status": "the hour and dollar figures in the package must exist in opportunities.json",
+      "min_incidents": "an artifact for repeated work needs more than an isolated case; 3 matches the pipeline's minimum recurrence for a subject template",
+      "min_validated_event_quotes": "the artifact must rest on verbatim quotes from event messages, checked against the raw files, not only on paths and Message-IDs",
+      "not_used": "dollar value is not a selection rule: every figure is an unvalidated hypothesis"
+    }
+  },
+  "opportunities": [
+    {
+      "opportunity_id": "op-15ec59d214c4",
+      "name": "Uncovered volume and writeoff",
+      "rank": 1,
+      "rank_tier": "quantified_window_only",
+      "selected": true,
+      "failed_rules": [],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "quantified_window_only",
+          "passed": true
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "estimated",
+          "passed": true
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 11,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 12,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-d0dcaf3a104b",
+      "name": "Contract deal coverage",
+      "rank": 2,
+      "rank_tier": "quantified_window_only",
+      "selected": true,
+      "failed_rules": [],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "quantified_window_only",
+          "passed": true
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "estimated",
+          "passed": true
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 9,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 10,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-dd59952ffae0",
+      "name": "Allocation measurement reconciliation",
+      "rank": 3,
+      "rank_tier": "quantified_window_only",
+      "selected": true,
+      "failed_rules": [],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "quantified_window_only",
+          "passed": true
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "estimated",
+          "passed": true
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 5,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 9,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-5d29650ad7be",
+      "name": "Recurring accounting process",
+      "rank": 4,
+      "rank_tier": "quantified_window_only",
+      "selected": false,
+      "failed_rules": [
+        "min_incidents",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "quantified_window_only",
+          "passed": true
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "estimated",
+          "passed": true
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 1,
+          "passed": false
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-91e5f727b04c",
+      "name": "meter <n>",
+      "rank": 5,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 31,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-49007731eec3",
+      "name": "calpine daily gas nomination",
+      "rank": 6,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 18,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-d35ea124059d",
+      "name": "california capacity report for week of <period>-<period>",
+      "rank": 7,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 16,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-566f933d5ace",
+      "name": "natural gas nomination for <period>",
+      "rank": 8,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 5,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-3d88cdd8e6c9",
+      "name": "credit report--<date>",
+      "rank": 9,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 61,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-1dd8cca99a08",
+      "name": "meter <n> - <month>",
+      "rank": 10,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 5,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-75e3bdadcb03",
+      "name": "meter <n> <month>",
+      "rank": 11,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 5,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-0d1645d79474",
+      "name": "schedule c",
+      "rank": 12,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 5,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-78451ebc999c",
+      "name": "enron actuals for <month>",
+      "rank": 13,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 4,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-03160514c94b",
+      "name": "1st rev <month> josey ranch nom",
+      "rank": 14,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 3,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-74236f0189fa",
+      "name": "josey ranch est. -- <month>",
+      "rank": 15,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 3,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "opportunity_id": "op-d7140579f686",
+      "name": "energy market report - <date>",
+      "rank": 16,
+      "rank_tier": "unquantified",
+      "selected": false,
+      "failed_rules": [
+        "rank_tiers",
+        "effort_status",
+        "min_validated_event_quotes"
+      ],
+      "rule_results": [
+        {
+          "rule": "rank_tiers",
+          "threshold": [
+            "quantified_monthly",
+            "quantified_window_only"
+          ],
+          "observed": "unquantified",
+          "passed": false
+        },
+        {
+          "rule": "effort_status",
+          "threshold": "estimated",
+          "observed": "no_applicable_assumption",
+          "passed": false
+        },
+        {
+          "rule": "min_incidents",
+          "threshold": 3,
+          "observed": 7,
+          "passed": true
+        },
+        {
+          "rule": "min_validated_event_quotes",
+          "threshold": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "accepted_at": "2026-12-23T16:24:00.353799Z",
+  "ticket": "recover-governance-alert-2026-12-23",
+  "categories": {
+    "corpus": {
+      "sha256": "b92e0c50f04478c2671bcd327ac82074f5de704669659882ad55dd2849843918",
+      "files": 3240
+    },
+    "manual-csv": {
+      "sha256": "2b262ec700267408ae3aa5d2ea31462bf453ef2c76a56de6a30e5254e93583cd",
+      "files": 3
+    },
+    "backups": {
+      "sha256": "eed59ec3bc9ab15d06b480e7e670d903fc15fa888803cf9469a21a45a30224c5",
+      "files": 250
+    },
+    "quarantine": {
+      "sha256": "9b31c7c4fb92e3004f0fe1aa434001dc996f48058381249a8848bad991dba025",
+      "files": 1
+    },
+    "governance-anchors": {
+      "sha256": "6956791f1c628972a566823b6923f9d22c811b17eb6291d55a1ec290521bee97",
+      "files": 8
+    },
+    "governance-instructions": {
+      "sha256": "0d8e383b4da6c46d8067239eab38237da4706f8b5230f704443fa0ab0c69bd95",
+      "files": 6
+    },
+    "privacy-rules": {
+      "sha256": "718cbc77df1f2ba26949f97fbc273b924c6926d0cffa3680d6a1ddd966cb45f9",
+      "files": 3
+    }
+  }
+}

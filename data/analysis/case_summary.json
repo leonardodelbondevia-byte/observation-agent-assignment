@@ -1,0 +1,145 @@
+{
+  "config": {
+    "schema_version": 1,
+    "manual_files": {
+      "evidence": "opportunity_evidence.csv",
+      "groups": "opportunity_groups.csv",
+      "effort": "effort_assumptions.csv"
+    },
+    "claim_types": {
+      "meter": "numbers after 'Meter'/'Meters' in case_name (the case's anchor)",
+      "volume_mmbtu": "numbers followed by MMBtu in documented_issue",
+      "identifier": "standalone 5-9 digit numbers in documented_issue, requested_action and outcome",
+      "date": "listed as not_checked in this schema version"
+    },
+    "short_number_digits": 4,
+    "restatement_min_chars": 40,
+    "claim_confidence": {
+      "high": "found in the sender's own text with a label, unit or matching extraction",
+      "medium": "found in the sender's own text as a literal number of 5+ digits or a formatted volume",
+      "low": "found only in quoted text, or only as a short literal number"
+    },
+    "support_status": {
+      "supported": "every checkable claim found in own text at medium or high confidence, no volume conflict",
+      "partially_supported": "some claim quoted-only, low confidence, not found, or in volume conflict",
+      "inconclusive": "a citation unresolved, no anchor meter found, or no checkable claim"
+    },
+    "context_links": "thread neighbours, same-meter messages (own text only), process candidates, case overlaps: never evidence"
+  },
+  "manual_inputs": {
+    "files_sha256": {
+      "opportunity_evidence.csv": "af8bc70f7a5eb20c84f0db39571189bf03ddaebc6fe0fe133848a2cc3c0aa563",
+      "opportunity_groups.csv": "8568a101330de3036c54edc692f90fd01a0b6fb236ed8745e11760021326b6d0",
+      "effort_assumptions.csv": "54fafdf3c599c9b71cc21aa606a228d9caa2af8506b92d089abb8ae2de10d484"
+    },
+    "cases": 27,
+    "cited_paths": 42,
+    "unresolved_citations": 0,
+    "effort_assumptions": [
+      {
+        "activity": "triage",
+        "low_minutes": "5",
+        "base_minutes": "10",
+        "high_minutes": "15",
+        "estimate_type": "hypothesis",
+        "justification": "Identify exception meter period and volume",
+        "used_in_calculations": false
+      },
+      {
+        "activity": "validation",
+        "low_minutes": "5",
+        "base_minutes": "10",
+        "high_minutes": "20",
+        "estimate_type": "hypothesis",
+        "justification": "Check contract deal validity and coverage",
+        "used_in_calculations": false
+      },
+      {
+        "activity": "request_preparation",
+        "low_minutes": "5",
+        "base_minutes": "10",
+        "high_minutes": "15",
+        "estimate_type": "hypothesis",
+        "justification": "Prepare structured request for human review",
+        "used_in_calculations": false
+      },
+      {
+        "activity": "follow_up",
+        "low_minutes": "5",
+        "base_minutes": "10",
+        "high_minutes": "20",
+        "estimate_type": "hypothesis",
+        "justification": "Check replies pending actions and resolution evidence",
+        "used_in_calculations": false
+      }
+    ]
+  },
+  "cases_by_support_status": {
+    "inconclusive": 1,
+    "partially_supported": 5,
+    "supported": 21
+  },
+  "cases_by_group": {
+    "allocation_measurement_reconciliation": 5,
+    "contract_deal_coverage": 10,
+    "recurring_accounting_process": 1,
+    "uncovered_volume_and_writeoff": 11
+  },
+  "claims_by_result": {
+    "date / not_checked": 37,
+    "identifier / found_own_text": 8,
+    "identifier / found_quoted_only": 2,
+    "meter / found_own_text": 23,
+    "volume_mmbtu / found_own_text": 17
+  },
+  "volume_comparisons": {
+    "conflict": 2,
+    "consistent": 7,
+    "no_extraction": 8
+  },
+  "outcomes_claiming_completion": 8,
+  "outcomes_machine_verified": 0,
+  "links_by_type": {
+    "case_overlap": 2,
+    "cited_message": 42,
+    "entity": 135,
+    "flow": 10,
+    "identifier_context_message": 14,
+    "process_candidate": 58,
+    "relation": 2,
+    "thread": 35,
+    "thread_context_message": 5
+  },
+  "links_by_confidence": {
+    "case_overlap / low": 2,
+    "cited_message / curated": 42,
+    "entity / high": 75,
+    "entity / low": 60,
+    "flow / high": 9,
+    "flow / low": 1,
+    "identifier_context_message / low": 14,
+    "process_candidate / low": 57,
+    "process_candidate / medium": 1,
+    "relation / medium": 2,
+    "thread / high": 24,
+    "thread / medium": 11,
+    "thread_context_message / low": 5
+  },
+  "evidence_links": 128,
+  "context_links": 175,
+  "case_overlap_pairs": 1,
+  "spans_validated": 404,
+  "citations_validated": 621,
+  "note": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome. Context links are never evidence. Quoted text never creates an event or a volume. Effort assumptions are unvalidated hypotheses and are used in no calculation; no hours, dollars, savings or ROI are computed.",
+  "publication_masking": {
+    "spans_withheld": 3,
+    "strings_masked": 3,
+    "commercial_identifiers": {
+      "business": 162,
+      "case_id": 264,
+      "contract": 14,
+      "meter": 380
+    },
+    "case_ids_renamed": 21
+  }
+}

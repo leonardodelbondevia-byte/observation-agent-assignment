@@ -1,0 +1,1628 @@
+{
+  "schema_version": 1,
+  "artifact": "checklist.md",
+  "kind": "checklist",
+  "opportunity_id": "op-15ec59d214c4",
+  "package": "evidence_package.json",
+  "segments": [
+    {
+      "t": "title_checklist"
+    },
+    {
+      "v": "/opportunity/name",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "draft_notice"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "meta_opportunity"
+    },
+    {
+      "v": "/opportunity/opportunity_id",
+      "f": "code"
+    },
+    {
+      "t": "meta_rank"
+    },
+    {
+      "v": "/opportunity/rank",
+      "f": "int"
+    },
+    {
+      "t": "meta_tier"
+    },
+    {
+      "v": "/opportunity/rank_tier",
+      "f": "code"
+    },
+    {
+      "t": "meta_confidence"
+    },
+    {
+      "v": "/opportunity/confidence/level",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "meta_evidence"
+    },
+    {
+      "v": "/observed_problem/incidents",
+      "f": "int"
+    },
+    {
+      "t": "meta_incidents"
+    },
+    {
+      "v": "/observed_problem/messages",
+      "f": "int"
+    },
+    {
+      "t": "meta_messages"
+    },
+    {
+      "v": "/observed_problem/threads",
+      "f": "int"
+    },
+    {
+      "t": "meta_threads"
+    },
+    {
+      "v": "/observed_problem/active_months",
+      "f": "int"
+    },
+    {
+      "t": "meta_months"
+    },
+    {
+      "v": "/observed_problem/observation_window/first_month",
+      "f": "text"
+    },
+    {
+      "t": "meta_to"
+    },
+    {
+      "v": "/observed_problem/observation_window/last_month",
+      "f": "text"
+    },
+    {
+      "t": "meta_mailbox"
+    },
+    {
+      "v": "/observed_problem/observation_window/mailboxes/0",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "meta_package"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_before"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "chk_locate"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "chk_type"
+    },
+    {
+      "v": "/observed_problem/exception_types/0/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/1/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/2/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/3/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/4/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/5/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/6/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/7/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "sep"
+    },
+    {
+      "v": "/observed_problem/exception_types/8/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "chk_ids"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "step_head"
+    },
+    {
+      "v": "/proposed_action/activities/0/activity",
+      "f": "label"
+    },
+    {
+      "t": "step_dash"
+    },
+    {
+      "v": "/proposed_action/activities/0/purpose",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/0",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/1",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/2",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/3",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/4",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/5",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/6",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/0/from_tags/7",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "step_head"
+    },
+    {
+      "v": "/proposed_action/activities/1/activity",
+      "f": "label"
+    },
+    {
+      "t": "step_dash"
+    },
+    {
+      "v": "/proposed_action/activities/1/purpose",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/1/from_tags/0",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/1/from_tags/1",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/1/from_tags/2",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/1/from_tags/3",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/1/from_tags/4",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "step_head"
+    },
+    {
+      "v": "/proposed_action/activities/2/activity",
+      "f": "label"
+    },
+    {
+      "t": "step_dash"
+    },
+    {
+      "v": "/proposed_action/activities/2/purpose",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/2/from_tags/0",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/2/from_tags/1",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/2/from_tags/2",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "step_head"
+    },
+    {
+      "v": "/proposed_action/activities/3/activity",
+      "f": "label"
+    },
+    {
+      "t": "step_dash"
+    },
+    {
+      "v": "/proposed_action/activities/3/purpose",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/3/from_tags/0",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/3/from_tags/1",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/3/from_tags/2",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "check"
+    },
+    {
+      "v": "/proposed_action/activities/3/from_tags/3",
+      "f": "words"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_closing"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "chk_confirm"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "chk_no_claim"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_estimates"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_intro"
+    },
+    {
+      "v": "/estimates/hourly_rate_usd",
+      "f": "int"
+    },
+    {
+      "t": "est_intro_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_head"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_minutes"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/per_incident_minutes_total/low",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/per_incident_minutes_total/base",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/per_incident_minutes_total/high",
+      "f": "int"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_window_minutes"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window_minutes_total/low",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window_minutes_total/base",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window_minutes_total/high",
+      "f": "int"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_hours"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_hours/low",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_hours/base",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_hours/high",
+      "f": "dec2"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_usd/low",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_usd/base",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_usd/high",
+      "f": "usd"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_auto_hours"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_hours_hypothesis/low",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_hours_hypothesis/base",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_hours_hypothesis/high",
+      "f": "dec2"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_auto_usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_usd_hypothesis/low",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_usd_hypothesis/base",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_usd_hypothesis/high",
+      "f": "usd"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_monthly"
+    },
+    {
+      "v": "/estimates/monthly_null_reason",
+      "f": "text"
+    },
+    {
+      "t": "est_monthly_sep"
+    },
+    {
+      "v": "/estimates/monthly_rate_null_reason",
+      "f": "text"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_proven"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_window"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_evidence"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "evidence_intro"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/0/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/0/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/0/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/0/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/0/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/1/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/1/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/1/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/1/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/1/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/2/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/2/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/2/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/2/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/2/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/3/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/3/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/3/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/3/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/3/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/4/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/4/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/4/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/4/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/4/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/5/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/5/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/5/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/5/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/5/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/6/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/6/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/6/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/6/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/6/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/7/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/7/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/7/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/7/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/7/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/8/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/8/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/8/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/8/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/8/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/9/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/9/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/9/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/9/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/9/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/10/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/10/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/10/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/10/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/10/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/11/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/11/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/11/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/11/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/11/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_assumptions"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/0",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/1",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/2",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/3",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_limitations"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/0",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/1",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/2",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/3",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/4",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/5",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/6",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/7",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_unverified"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/0",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/1",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/2",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/3",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    }
+  ]
+}

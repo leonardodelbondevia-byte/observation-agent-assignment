@@ -1,0 +1,58 @@
+{
+  "config": {
+    "schema_version": 1,
+    "messages": "unique messages only (canonical copy of each duplicate group)",
+    "entity_fields": [
+      "subject",
+      "own_text"
+    ],
+    "relation_fields": {
+      "deal": "subject + own_text",
+      "contract": "body (quoted spans flagged)"
+    },
+    "flow_fields": "own_text; body only when own_text has no recognised flow (quoted spans flagged)",
+    "flow_cue_pattern": "(?<![a-z])mmbtu(?:'?s)?(?![a-z])|\\bflow(?:s|ed|ing)?\\b[^\\n.?!]{0,60}?\\d(?:[\\d,]*\\d)?(?:\\.\\d+)?",
+    "evidence_statuses": [
+      "observed",
+      "inferred",
+      "hypothesis"
+    ]
+  },
+  "extractions": 843,
+  "by_type": {
+    "entity / contract": 13,
+    "entity / deal": 349,
+    "entity / meter": 465,
+    "flow / daily_entries": 9,
+    "flow / period_total": 1,
+    "flow / single_date_flow": 1,
+    "relation / replacement_requested": 2,
+    "relation / replaces": 2,
+    "relation / terminated": 1
+  },
+  "by_evidence_status": {
+    "entity / observed": 827,
+    "flow / observed": 11,
+    "relation / hypothesis": 2,
+    "relation / inferred": 2,
+    "relation / observed": 1
+  },
+  "in_quoted_text": 3,
+  "messages_with_extractions": 389,
+  "flow_review_items": {
+    "flow_format_unrecognized": 314
+  },
+  "flow_review_messages": 314,
+  "spans_validated": 1703,
+  "citations_validated": 1157,
+  "note": "Flow review items are unrecognised or rejected text listed for review. They carry no value and are excluded from every count of volumes. No savings, cost or ROI figure is computed.",
+  "publication_masking": {
+    "spans_withheld": 3,
+    "strings_masked": 3,
+    "commercial_identifiers": {
+      "business": 707,
+      "contract": 26,
+      "meter": 947
+    }
+  }
+}

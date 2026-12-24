@@ -1,0 +1,97 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/corpus/**)",
+      "Edit(/data/manual/**)",
+      "Edit(/data/cache/backups/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": [
+        "./corpus",
+        "./data/manual",
+        "./data/cache/backups",
+        "./.claude"
+      ]
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/integrity.py\" check --event session-start"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|Monitor|EnterWorktree|ExitWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\" || exit 2"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/integrity.py\" check --event post-tool || exit 2"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/integrity.py\" check --event post-tool-failure || exit 2"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/integrity.py\" check --event stop"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/integrity.py\" check --event subagent-stop"
+          }
+        ]
+      }
+    ],
+    "ConfigChange": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/config_guard.py\" || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}

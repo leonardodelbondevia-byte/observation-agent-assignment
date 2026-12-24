@@ -1,0 +1,2349 @@
+{
+  "schema_version": 1,
+  "artifact": "email_template.md",
+  "kind": "email_template",
+  "opportunity_id": "op-d0dcaf3a104b",
+  "package": "evidence_package.json",
+  "segments": [
+    {
+      "t": "title_email"
+    },
+    {
+      "v": "/opportunity/name",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "draft_notice"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "meta_opportunity"
+    },
+    {
+      "v": "/opportunity/opportunity_id",
+      "f": "code"
+    },
+    {
+      "t": "meta_rank"
+    },
+    {
+      "v": "/opportunity/rank",
+      "f": "int"
+    },
+    {
+      "t": "meta_tier"
+    },
+    {
+      "v": "/opportunity/rank_tier",
+      "f": "code"
+    },
+    {
+      "t": "meta_confidence"
+    },
+    {
+      "v": "/opportunity/confidence/level",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "meta_evidence"
+    },
+    {
+      "v": "/observed_problem/incidents",
+      "f": "int"
+    },
+    {
+      "t": "meta_incidents"
+    },
+    {
+      "v": "/observed_problem/messages",
+      "f": "int"
+    },
+    {
+      "t": "meta_messages"
+    },
+    {
+      "v": "/observed_problem/threads",
+      "f": "int"
+    },
+    {
+      "t": "meta_threads"
+    },
+    {
+      "v": "/observed_problem/active_months",
+      "f": "int"
+    },
+    {
+      "t": "meta_months"
+    },
+    {
+      "v": "/observed_problem/observation_window/first_month",
+      "f": "text"
+    },
+    {
+      "t": "meta_to"
+    },
+    {
+      "v": "/observed_problem/observation_window/last_month",
+      "f": "text"
+    },
+    {
+      "t": "meta_mailbox"
+    },
+    {
+      "v": "/observed_problem/observation_window/mailboxes/0",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "meta_package"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_use"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "email_use"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_template"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "email_body"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_requests"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "requests_intro"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/0/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/0/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/0/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/0/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/0/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/0/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_volume"
+    },
+    {
+      "v": "/reviewer_cases/0/volume_checks/0/manual_value",
+      "f": "text"
+    },
+    {
+      "t": "case_volume_cmp"
+    },
+    {
+      "v": "/reviewer_cases/0/volume_checks/0/comparison",
+      "f": "code"
+    },
+    {
+      "t": "case_extracted"
+    },
+    {
+      "v": "/reviewer_cases/0/volume_checks/0/extracted/0/total_volume_mmbtu",
+      "f": "volume"
+    },
+    {
+      "t": "case_mmbtu_basis"
+    },
+    {
+      "v": "/reviewer_cases/0/volume_checks/0/extracted/0/total_basis",
+      "f": "code"
+    },
+    {
+      "t": "case_in"
+    },
+    {
+      "v": "/reviewer_cases/0/volume_checks/0/extracted/0/path",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/1/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/1/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/1/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/1/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/1/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/1/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_no_volume"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/2/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/2/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/2/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/2/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/2/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/2/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_no_volume"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/3/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/3/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/3/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/3/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/3/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/3/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_volume"
+    },
+    {
+      "v": "/reviewer_cases/3/volume_checks/0/manual_value",
+      "f": "text"
+    },
+    {
+      "t": "case_volume_cmp"
+    },
+    {
+      "v": "/reviewer_cases/3/volume_checks/0/comparison",
+      "f": "code"
+    },
+    {
+      "t": "case_extracted"
+    },
+    {
+      "v": "/reviewer_cases/3/volume_checks/0/extracted/0/total_volume_mmbtu",
+      "f": "volume"
+    },
+    {
+      "t": "case_mmbtu_basis"
+    },
+    {
+      "v": "/reviewer_cases/3/volume_checks/0/extracted/0/total_basis",
+      "f": "code"
+    },
+    {
+      "t": "case_in"
+    },
+    {
+      "v": "/reviewer_cases/3/volume_checks/0/extracted/0/path",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/4/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/4/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/4/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/4/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/4/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/4/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_no_volume"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/5/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/5/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/5/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/5/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/5/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/5/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_no_volume"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/6/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/6/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/6/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/6/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/6/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/6/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_volume"
+    },
+    {
+      "v": "/reviewer_cases/6/volume_checks/0/manual_value",
+      "f": "text"
+    },
+    {
+      "t": "case_volume_cmp"
+    },
+    {
+      "v": "/reviewer_cases/6/volume_checks/0/comparison",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/7/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/7/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/7/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/7/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/7/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/7/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_volume"
+    },
+    {
+      "v": "/reviewer_cases/7/volume_checks/0/manual_value",
+      "f": "text"
+    },
+    {
+      "t": "case_volume_cmp"
+    },
+    {
+      "v": "/reviewer_cases/7/volume_checks/0/comparison",
+      "f": "code"
+    },
+    {
+      "t": "case_extracted"
+    },
+    {
+      "v": "/reviewer_cases/7/volume_checks/0/extracted/0/total_volume_mmbtu",
+      "f": "volume"
+    },
+    {
+      "t": "case_mmbtu_basis"
+    },
+    {
+      "v": "/reviewer_cases/7/volume_checks/0/extracted/0/total_basis",
+      "f": "code"
+    },
+    {
+      "t": "case_in"
+    },
+    {
+      "v": "/reviewer_cases/7/volume_checks/0/extracted/0/path",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/8/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/8/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/8/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/8/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/8/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/8/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_volume"
+    },
+    {
+      "v": "/reviewer_cases/8/volume_checks/0/manual_value",
+      "f": "text"
+    },
+    {
+      "t": "case_volume_cmp"
+    },
+    {
+      "v": "/reviewer_cases/8/volume_checks/0/comparison",
+      "f": "code"
+    },
+    {
+      "t": "case_extracted"
+    },
+    {
+      "v": "/reviewer_cases/8/volume_checks/0/extracted/0/total_volume_mmbtu",
+      "f": "volume"
+    },
+    {
+      "t": "case_mmbtu_basis"
+    },
+    {
+      "v": "/reviewer_cases/8/volume_checks/0/extracted/0/total_basis",
+      "f": "code"
+    },
+    {
+      "t": "case_in"
+    },
+    {
+      "v": "/reviewer_cases/8/volume_checks/0/extracted/0/path",
+      "f": "code"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/reviewer_cases/9/case_id",
+      "f": "code"
+    },
+    {
+      "t": "case_open"
+    },
+    {
+      "v": "/reviewer_cases/9/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "case_checks"
+    },
+    {
+      "v": "/reviewer_cases/9/support_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_issue"
+    },
+    {
+      "v": "/reviewer_cases/9/documented_issue",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_request"
+    },
+    {
+      "v": "/reviewer_cases/9/requested_action",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_outcome"
+    },
+    {
+      "v": "/reviewer_cases/9/outcome",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "case_no_volume"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_types"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "types_intro"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/0/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/0/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/1/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/1/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/2/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/2/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/3/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/3/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/4/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/4/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/5/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/5/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/6/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/6/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/7/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/7/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/observed_problem/exception_types/8/exception_type",
+      "f": "code"
+    },
+    {
+      "t": "type_cases"
+    },
+    {
+      "v": "/observed_problem/exception_types/8/cases",
+      "f": "int"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_estimates"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_intro"
+    },
+    {
+      "v": "/estimates/hourly_rate_usd",
+      "f": "int"
+    },
+    {
+      "t": "est_intro_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_head"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_minutes"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/per_incident_minutes_total/low",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/per_incident_minutes_total/base",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/per_incident_minutes_total/high",
+      "f": "int"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_window_minutes"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window_minutes_total/low",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window_minutes_total/base",
+      "f": "int"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window_minutes_total/high",
+      "f": "int"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_hours"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_hours/low",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_hours/base",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_hours/high",
+      "f": "dec2"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_usd/low",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_usd/base",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/total_usd/high",
+      "f": "usd"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_auto_hours"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_hours_hypothesis/low",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_hours_hypothesis/base",
+      "f": "dec2"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_hours_hypothesis/high",
+      "f": "dec2"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "row_auto_usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_usd_hypothesis/low",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_usd_hypothesis/base",
+      "f": "usd"
+    },
+    {
+      "t": "cell"
+    },
+    {
+      "v": "/estimates/window/automatable_usd_hypothesis/high",
+      "f": "usd"
+    },
+    {
+      "t": "row_end"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_monthly"
+    },
+    {
+      "v": "/estimates/monthly_null_reason",
+      "f": "text"
+    },
+    {
+      "t": "est_monthly_sep"
+    },
+    {
+      "v": "/estimates/monthly_rate_null_reason",
+      "f": "text"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_proven"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "est_window"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_evidence"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "evidence_intro"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/0/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/0/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/0/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/0/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "no_quote"
+    },
+    {
+      "v": "/citations/0/quote_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/1/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/1/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/1/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/1/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "no_quote"
+    },
+    {
+      "v": "/citations/1/quote_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/2/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/2/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/2/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/2/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_quoted"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/2/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/3/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/3/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/3/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/3/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "no_quote"
+    },
+    {
+      "v": "/citations/3/quote_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/4/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/4/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/4/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/4/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/4/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/5/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/5/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/5/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/5/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/5/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/6/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/6/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/6/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/6/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/6/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/7/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/7/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/7/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/7/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/7/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/8/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/8/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/8/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/8/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/8/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/9/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/9/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/9/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/9/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/9/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/10/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/10/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/10/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/10/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/10/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/11/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/11/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/11/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/11/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/11/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/12/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/12/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/12/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/12/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_own"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_masked"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "quote_open"
+    },
+    {
+      "v": "/citations/12/quote/text",
+      "f": "quote"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/citations/13/path",
+      "f": "code"
+    },
+    {
+      "t": "dot"
+    },
+    {
+      "v": "/citations/13/message_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_case"
+    },
+    {
+      "v": "/citations/13/case_id",
+      "f": "code"
+    },
+    {
+      "t": "ev_role"
+    },
+    {
+      "v": "/citations/13/role",
+      "f": "code"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "no_quote"
+    },
+    {
+      "v": "/citations/13/quote_status",
+      "f": "code"
+    },
+    {
+      "t": "close"
+    },
+    {
+      "t": "period"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_assumptions"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/0",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/1",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/2",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/assumptions/3",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_limitations"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/0",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/1",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/2",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/3",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/4",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/5",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/6",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/limitations/7",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "h_unverified"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/0",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/1",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/2",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "bullet"
+    },
+    {
+      "v": "/unverified/3",
+      "f": "text"
+    },
+    {
+      "t": "nl"
+    },
+    {
+      "t": "nl"
+    }
+  ]
+}

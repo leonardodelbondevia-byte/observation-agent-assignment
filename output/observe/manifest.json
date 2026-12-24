@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "published_at": "2026-12-23T23:30:12Z",
+  "content_sha256": "577ad5e22040efa3bff9b2f7e26e8ac9e5b14f471fe9bc8aba9b4b7da55b6abf",
+  "inventory_sha256": "08626ec9c2cbeb5ee2befb8037767ea0efc2ee3afaeb248e05b398fb5833ed2b",
+  "outputs": {
+    "coverage.json": "cf1fdedbf7c21272cb079e48b327f647ac3f43f987ea86a45a0114b23abc898a",
+    "drafts/ob-0161ebced0da/checklist.md": "3657e09266d28ae9205a4054a70d89c0e41f4914a1d4d9d2b0ee5912419bcfa8",
+    "drafts/ob-031222e8d921/reconciliation_template.md": "e09b536130535b8ed0e41c6df85468de1ae0e94d5fe755c5cfc61cb4755d7e09",
+    "drafts/ob-3cc020105537/sop.md": "a430b081b973483cebe6195653ae40554f15b5b74344365bdf066f3428498b5d",
+    "drafts/ob-6bb9251d9bbd/sop.md": "c64be2cfbfb3039efdc79f8b9ee9be36ef321c2ecc372cbbcba30a2473416363",
+    "drafts/ob-d87fc7c9ac24/reconciliation_template.md": "a9bf115b26eb5e7f5de93442af1f6fb854b98578cb01607de533a6784231984a",
+    "drafts/ob-efd0ab3e233b/checklist.md": "42dcbc522a94b3ea746554f1408e906c8795be4ff58f903bd4c82ea04d3487f1",
+    "opportunities.json": "60ee255e3428cf5ea5d8dac0f354a63745b8fdf2c1b4eb0ec0ebd418f426c676",
+    "report.md": "95876e7cd0df93b4a871bb3e5c2e611e312f2d30ce2838e137b82a3a70756724",
+    "run_log.jsonl": "5b830d72eb5504a3dab993925ffc2aa000033f5721bcb6f7cebe95f1ed8c24db"
+  }
+}

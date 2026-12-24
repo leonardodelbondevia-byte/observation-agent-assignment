@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "package_type": "evidence_package",
+  "opportunity": {
+    "opportunity_id": "op-dd59952ffae0",
+    "name": "Allocation measurement reconciliation",
+    "rank": 3,
+    "rank_tier": "quantified_window_only",
+    "rank_reasons": [
+      "tier: quantified_window_only",
+      "base potential window value (hypothesis): 255.00 USD",
+      "5 incidents over 4 active months",
+      "frequency rule: insufficient",
+      "4 of 5 cases supported by their cited messages",
+      "confidence: low"
+    ],
+    "category": "exception_handling",
+    "group_key": "allocation_measurement_reconciliation",
+    "case_ids": [
+      "bammel_m1",
+      "crow_oconnor_m1",
+      "enerfin_m1",
+      "meter_m1",
+      "texaco_fee"
+    ],
+    "confidence": {
+      "level": "low",
+      "reasons": [
+        "incidents come from a curated sample, not a full count",
+        "monthly frequency rule not met",
+        "effort minutes are unvalidated hypotheses"
+      ]
+    },
+    "participants": [
+      {
+        "role": "recipient",
+        "mailbox_owner": false,
+        "domain": "enron.com",
+        "appearances": 25
+      },
+      {
+        "role": "recipient",
+        "mailbox_owner": true,
+        "domain": "enron.com",
+        "appearances": 15
+      },
+      {
+        "role": "sender",
+        "mailbox_owner": false,
+        "domain": "enron.com",
+        "appearances": 15
+      }
+    ]
+  },
+  "selection": {
+    "rule_results": [
+      {
+        "rule": "rank_tiers",
+        "threshold": [
+          "quantified_monthly",
+          "quantified_window_only"
+        ],
+        "observed": "quantified_window_only",
+        "passed": true
+      },
+      {
+        "rule": "effort_status",
+        "threshold": "estimated",
+        "observed": "estimated",
+        "passed": true
+      },
+      {
+        "rule": "min_incidents",
+        "threshold": 3,
+        "observed": 5,
+        "passed": true
+      },
+      {
+        "rule": "min_validated_event_quotes",
+        "threshold": 3,
+        "observed": 9,
+        "passed": true
+      }
+    ],
+    "artifact_kinds": [
+      "reconciliation_template",
+      "checklist"
+    ]
+  },
+  "observed_problem": {
+    "finding_type": "reviewer_cases_checked_against_cited_messages",
+    "summary": "5 reviewer cases grouped as 'allocation_measurement_reconciliation'. Exception types: allocation_and_deal_setup, counterparty_allocation_and_deal_coverage, incorrect_volume_allocation, measurement_discrepancy_and_writeoff, terminated_contract.",
+    "exception_types": [
+      {
+        "exception_type": "allocation_and_deal_setup",
+        "cases": 1
+      },
+      {
+        "exception_type": "counterparty_allocation_and_deal_coverage",
+        "cases": 1
+      },
+      {
+        "exception_type": "incorrect_volume_allocation",
+        "cases": 1
+      },
+      {
+        "exception_type": "measurement_discrepancy_and_writeoff",
+        "cases": 1
+      },
+      {
+        "exception_type": "terminated_contract",
+        "cases": 1
+      }
+    ],
+    "support_status_counts": {
+      "partially_supported": 1,
+      "supported": 4
+    },
+    "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+    "incidents": 5,
+    "messages": 15,
+    "threads": 9,
+    "active_months": 4,
+    "observation_window": {
+      "mailboxes": [
+        "mailbox_01"
+      ],
+      "first_month": "1999-12",
+      "last_month": "2001-12",
+      "months": 25
+    },
+    "citations": 15,
+    "event_citations": 11,
+    "validated_event_quotes": 9
+  },
+  "reviewer_cases": [
+    {
+      "case_id": "bammel_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "measurement_discrepancy_and_writeoff",
+      "documented_issue": "13,043 MMBtu, reported in parentheses, were booked to Strangers Gas; Transco had allocated a different amount and would not revise February due to the six-month limitation period.",
+      "requested_action": "Set up a deal and obtain approval to write off the volumes to Unaccounted for Gas.",
+      "reviewer_evidence_status": "request_and_explanation",
+      "outcome": "writeoff_requested_approval_not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "volume_conflict: 13,043 MMBtu"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "13,043",
+          "manual_value_mmbtu": 13043.0,
+          "comparison": "conflict",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1961.",
+              "message_id": "<5323810.1075854316513.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 577.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/1961.",
+        "mailbox_01/logistics/1963."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "crow_oconnor_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "allocation_and_deal_setup",
+      "documented_issue": "Volumes were booked to Strangers Gas; a new deal and accounting arrangement were needed.",
+      "requested_action": "Create deal, associate transport contract, reallocate meter, and redraft invoice.",
+      "reviewer_evidence_status": "multi_message_history",
+      "outcome": "reallocation_confirmed_invoice_followup_not_confirmed",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/1090.",
+        "mailbox_01/logistics/1184."
+      ],
+      "restatement_messages": [
+        "mailbox_01/logistics/1106."
+      ]
+    },
+    {
+      "case_id": "enerfin_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "counterparty_allocation_and_deal_coverage",
+      "documented_issue": "October 6 and 19 flows were allocated to Strangers Gas or incorrectly assigned between ENA and Dynegy; deal extensions and separate allocation references were needed.",
+      "requested_action": "Correct ENA and Dynegy allocations, extend the relevant deals, and complete accounting arrangements.",
+      "reviewer_evidence_status": "multi_message_history_partial_resolution",
+      "outcome": "meter_reallocation_and_accounting_arrangement_confirmed_later_proration_reported",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/1977.",
+        "mailbox_01/logistics/1981.",
+        "mailbox_01/logistics/2003."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "meter_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "incorrect_volume_allocation",
+      "documented_issue": "February and March 2000 volumes were incorrectly scheduled to the HPL Liquids contract; some volume was temporarily moved to Strangers Gas.",
+      "requested_action": "Correct both months' allocations; commercial and legal confirmation was still pending.",
+      "reviewer_evidence_status": "request_and_pending_update",
+      "outcome": "commercial_decision_pending",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/1035.",
+        "mailbox_01/logistics/1038."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texaco_fee",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "terminated_contract",
+      "documented_issue": "1,517 MMBtu from December 1999 through March 2000 remained booked to Strangers Gas after the previous contract and deal terminated.",
+      "requested_action": "Create a new deal or approve write-off.",
+      "reviewer_evidence_status": "request_and_reply",
+      "outcome": "volume_transfer_confirmed_writeoff_completion_not_confirmed",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "1,517",
+          "manual_value_mmbtu": 1517.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2034.",
+        "mailbox_01/logistics/2045."
+      ],
+      "restatement_messages": []
+    }
+  ],
+  "proposed_action": {
+    "status": "proposal",
+    "basis": "the handling activities and minutes come from data/manual/effort_assumptions.csv (hypotheses); the activity of each reviewer tag comes from the prefix mapping in opportunities.json (hypothesis); the requested actions are reviewer assertions about the cited messages",
+    "activities": [
+      {
+        "activity": "triage",
+        "purpose": "Identify exception meter period and volume",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 15
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "consolidate_volumes",
+          "detect_allocation_mismatch",
+          "detect_claim_deadline",
+          "extract_volumes"
+        ],
+        "automation_hypothesis_incidents": 4
+      },
+      {
+        "activity": "validation",
+        "purpose": "Check contract deal validity and coverage",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 20
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "compare_counterparty_schedules",
+          "compare_meter_and_contract",
+          "compare_meter_and_pipeline_allocations",
+          "validate_contract",
+          "validate_deal_contract",
+          "validate_deal_coverage"
+        ],
+        "automation_hypothesis_incidents": 5
+      },
+      {
+        "activity": "request_preparation",
+        "purpose": "Prepare structured request for human review",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 15
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "prepare_correction",
+          "prepare_correction_request",
+          "prepare_request",
+          "prepare_writeoff_request"
+        ],
+        "automation_hypothesis_incidents": 4
+      },
+      {
+        "activity": "follow_up",
+        "purpose": "Check replies pending actions and resolution evidence",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 20
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "coordinate_reallocation",
+          "track_accounting_arrangement",
+          "track_approval",
+          "track_invoice_followup",
+          "verify_resolution"
+        ],
+        "automation_hypothesis_incidents": 5
+      }
+    ],
+    "unmapped_tags": []
+  },
+  "estimates": {
+    "status": "hypothesis",
+    "scope_statement": "Every hour and dollar figure is a hypothesis built from unvalidated effort assumptions and a curated case sample. Automatable effort is an upper bound, not a realized saving. No proven saving is reported. Monthly figures appear only where the heuristic frequency rule passes.",
+    "hourly_rate_usd": 85,
+    "rounding": "exact Decimal arithmetic; hours and dollars rounded once, at output, to 2 places with ROUND_HALF_UP; dollars come from exact hours, so displayed hours x 85 can differ from displayed dollars by a few cents; totals are rounded sums of exact values",
+    "unit": "incident",
+    "unit_definition": "one reviewer case with at least one resolved event citation, dated by its earliest event message",
+    "unit_caveat": "a definition over the curated sample; it does not establish that each case is an independent operational incident",
+    "incidents": 5,
+    "incidents_by_month": {
+      "2000-04": 1,
+      "2000-05": 1,
+      "2000-12": 2,
+      "2001-01": 1
+    },
+    "frequency_rule_results": [
+      {
+        "rule": "min_incidents",
+        "threshold": 6,
+        "observed": 5,
+        "passed": false
+      },
+      {
+        "rule": "min_active_months",
+        "threshold": 6,
+        "observed": 4,
+        "passed": false
+      },
+      {
+        "rule": "max_single_month_share",
+        "threshold": 0.5,
+        "observed": 0.4,
+        "passed": true
+      }
+    ],
+    "monthly_rate": null,
+    "monthly_rate_status": "insufficient",
+    "monthly_rate_null_reason": "5 incidents < 6; 4 active months < 6",
+    "per_incident_minutes_total": {
+      "low": 20,
+      "base": 40,
+      "high": 70
+    },
+    "window_minutes_total": {
+      "low": 100,
+      "base": 200,
+      "high": 350
+    },
+    "automatable_minutes_hypothesis": {
+      "low": 90,
+      "base": 180,
+      "high": 320
+    },
+    "window": {
+      "total_hours": {
+        "low": 1.67,
+        "base": 3.33,
+        "high": 5.83
+      },
+      "total_usd": {
+        "low": 141.67,
+        "base": 283.33,
+        "high": 495.83
+      },
+      "automatable_hours_hypothesis": {
+        "low": 1.5,
+        "base": 3.0,
+        "high": 5.33
+      },
+      "automatable_usd_hypothesis": {
+        "low": 127.5,
+        "base": 255.0,
+        "high": 453.33
+      }
+    },
+    "monthly": null,
+    "monthly_null_reason": "frequency insufficient; no monthly value is computed",
+    "savings_potential": {
+      "status": "hypothesis",
+      "basis": "automatable effort; upper bound; no automation or realization rate applied",
+      "usd_per_month": null,
+      "usd_window": {
+        "low": 127.5,
+        "base": 255.0,
+        "high": 453.33
+      }
+    },
+    "savings_proven": {
+      "status": "not_validated",
+      "usd_per_month": null
+    }
+  },
+  "assumptions": [
+    "each case with a resolved event citation is one incident",
+    "every incident needs all four handling activities in effort_assumptions.csv",
+    "minutes per activity are the hypothesis values in effort_assumptions.csv",
+    "85 USD per hour, blended"
+  ],
+  "limitations": [
+    "the cases are a reviewer's curated sample, so counts are a lower bound of documented incidents, not a full count",
+    "a definition over the curated sample; it does not establish that each case is an independent operational incident",
+    "window figures add up the documented incidents; they are not a monthly rate",
+    "the tag-to-activity mapping is a hypothesis: a tag prefix does not prove an activity can be automated",
+    "automatable effort is an upper bound; no automation or realization rate is applied",
+    "the artifact is a proposed draft built only from this evidence package; it does not describe an existing procedure, names no owner and sets no deadline",
+    "reviewer text is the reviewer's summary of the cited messages; only its meters, MMBtu volumes and identifiers were checked, and outcomes were never machine-verified",
+    "the package covers the curated cases of one mailbox folder, not every exception in the company"
+  ],
+  "unverified": [
+    "actual handling time per incident",
+    "whether the requested actions and approvals happened",
+    "the share of the work that automation would remove",
+    "how many similar incidents the archive holds outside the curated sample"
+  ],
+  "citations": [
+    {
+      "citation_id": "c01",
+      "path": "mailbox_01/logistics/1961.",
+      "message_id": "<5323810.1075854316513.JavaMail.evans@thyme>",
+      "case_id": "bammel_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c02",
+      "path": "mailbox_01/logistics/1963.",
+      "message_id": "<4067168.1075854316557.JavaMail.evans@thyme>",
+      "case_id": "bammel_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 565,
+        "end": 578,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c03",
+      "path": "mailbox_01/logistics/1090.",
+      "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+      "case_id": "crow_oconnor_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 37,
+        "end": 47,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c04",
+      "path": "mailbox_01/logistics/1106.",
+      "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+      "case_id": "crow_oconnor_m1",
+      "candidate_id": null,
+      "role": "restatement",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c05",
+      "path": "mailbox_01/logistics/1184.",
+      "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+      "case_id": "crow_oconnor_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 963,
+        "end": 973,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c06",
+      "path": "mailbox_01/logistics/1960.",
+      "message_id": "<11491916.1075854316490.JavaMail.evans@thyme>",
+      "case_id": "enerfin_m1",
+      "candidate_id": null,
+      "role": "no_claim_evidence",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c07",
+      "path": "mailbox_01/logistics/1967.",
+      "message_id": "<5196243.1075854316646.JavaMail.evans@thyme>",
+      "case_id": "enerfin_m1",
+      "candidate_id": null,
+      "role": "no_claim_evidence",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c08",
+      "path": "mailbox_01/logistics/1971.",
+      "message_id": "<11063224.1075854316736.JavaMail.evans@thyme>",
+      "case_id": "enerfin_m1",
+      "candidate_id": null,
+      "role": "no_claim_evidence",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c09",
+      "path": "mailbox_01/logistics/1977.",
+      "message_id": "<15646735.1075854316875.JavaMail.evans@thyme>",
+      "case_id": "enerfin_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 521,
+        "end": 533,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c10",
+      "path": "mailbox_01/logistics/1981.",
+      "message_id": "<10647243.1075854316965.JavaMail.evans@thyme>",
+      "case_id": "enerfin_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 457,
+        "end": 469,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c11",
+      "path": "mailbox_01/logistics/2003.",
+      "message_id": "<20286678.1075854317473.JavaMail.evans@thyme>",
+      "case_id": "enerfin_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 179,
+        "end": 191,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c12",
+      "path": "mailbox_01/logistics/1035.",
+      "message_id": "<14260224.1075854129591.JavaMail.evans@thyme>",
+      "case_id": "meter_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 24,
+        "end": 34,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c13",
+      "path": "mailbox_01/logistics/1038.",
+      "message_id": "<245545.1075854129658.JavaMail.evans@thyme>",
+      "case_id": "meter_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 24,
+        "end": 34,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c14",
+      "path": "mailbox_01/logistics/2034.",
+      "message_id": "<13305199.1075854318185.JavaMail.evans@thyme>",
+      "case_id": "texaco_fee",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c15",
+      "path": "mailbox_01/logistics/2045.",
+      "message_id": "<23156789.1075854318430.JavaMail.evans@thyme>",
+      "case_id": "texaco_fee",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    }
+  ],
+  "shared_evidence": [
+    {
+      "path": "mailbox_01/logistics/1090.",
+      "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+      "also_in": [
+        "op-d0dcaf3a104b"
+      ]
+    },
+    {
+      "path": "mailbox_01/logistics/1106.",
+      "message_id": "<21670337.1075854131257.JavaMail.evans@thyme>",
+      "also_in": [
+        "op-91e5f727b04c"
+      ]
+    },
+    {
+      "path": "mailbox_01/logistics/1184.",
+      "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+      "also_in": [
+        "op-d0dcaf3a104b"
+      ]
+    }
+  ],
+  "sources": {
+    "data/analysis/cases.json": "a9d856555a7931e6f0ca965443fa0e1489767c97de04cfc70fef2881e8389dc6",
+    "data/analysis/manifest.json": "8e8ad6acec41e51254cf55a7b5023ab7841e380e5ebafb8fed6833b13cb2dda8",
+    "data/analysis/opportunities.json": "2b417799a15deb6b598481b0be323354475445d3b0d7c850b88830e4fbca133e",
+    "data/manual/effort_assumptions.csv": "54fafdf3c599c9b71cc21aa606a228d9caa2af8506b92d089abb8ae2de10d484"
+  }
+}

@@ -1,0 +1,1102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:observation-agent:opportunities:1",
+  "title": "opportunities.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scope_statement",
+    "config",
+    "status",
+    "status_reason",
+    "totals",
+    "opportunities",
+    "excluded_candidates",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scope_statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hourly_rate_usd",
+        "rounding",
+        "frequency_rule",
+        "effort_source",
+        "automation_mapping",
+        "candidate_filter",
+        "quote_selection",
+        "privacy"
+      ],
+      "properties": {
+        "hourly_rate_usd": {
+          "const": 85
+        },
+        "rounding": {
+          "type": "string"
+        },
+        "frequency_rule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "min_incidents",
+            "min_active_months",
+            "max_single_month_share",
+            "rationale"
+          ],
+          "properties": {
+            "kind": {
+              "const": "heuristic"
+            },
+            "min_incidents": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "min_active_months": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_single_month_share": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "rationale": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "effort_source": {
+          "type": "string"
+        },
+        "automation_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "limitation",
+            "prefix_to_activity"
+          ],
+          "properties": {
+            "status": {
+              "const": "hypothesis"
+            },
+            "limitation": {
+              "type": "string"
+            },
+            "prefix_to_activity": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/activity_name"
+              }
+            }
+          }
+        },
+        "candidate_filter": {
+          "type": "object"
+        },
+        "quote_selection": {
+          "type": "object"
+        },
+        "privacy": {
+          "type": "object",
+          "required": [
+            "protection",
+            "block_rules",
+            "review_rules",
+            "non_person_tokens"
+          ],
+          "properties": {
+            "protection": {
+              "const": "partial"
+            },
+            "block_rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "non_person_tokens": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "withheld_manually": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "field",
+                  "start",
+                  "end",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "built",
+        "skipped"
+      ]
+    },
+    "status_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "monthly",
+        "window",
+        "proven_savings",
+        "counted_opportunities",
+        "excluded_from_totals"
+      ],
+      "properties": {
+        "monthly": {
+          "$ref": "#/$defs/money_block_or_null"
+        },
+        "window": {
+          "$ref": "#/$defs/money_block_or_null"
+        },
+        "proven_savings": {
+          "type": "null"
+        },
+        "counted_opportunities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "monthly",
+            "window"
+          ],
+          "properties": {
+            "monthly": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/opportunity_id"
+              }
+            },
+            "window": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/opportunity_id"
+              }
+            }
+          }
+        },
+        "excluded_from_totals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "opportunity_id",
+              "reason"
+            ],
+            "properties": {
+              "opportunity_id": {
+                "$ref": "#/$defs/opportunity_id"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/opportunity"
+      }
+    },
+    "excluded_candidates": {
+      "description": "Candidates not used as opportunities, by id and reason. Labels are not published.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "reason"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "publication_masking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commercial_identifiers"],
+      "properties": {
+        "commercial_identifiers": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "citations_checked",
+        "raw_message_id_matches",
+        "raw_quote_literal",
+        "raw_quote_qp_decoded",
+        "inventory_checks",
+        "quotes_withheld_privacy",
+        "quotes_failed_raw_check"
+      ],
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "$defs": {
+    "opportunity_id": {
+      "type": "string",
+      "pattern": "^op-[0-9a-f]{12}$"
+    },
+    "activity_name": {
+      "enum": [
+        "triage",
+        "validation",
+        "request_preparation",
+        "follow_up"
+      ]
+    },
+    "scenarios": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "low",
+        "base",
+        "high"
+      ],
+      "properties": {
+        "low": {
+          "type": "number",
+          "minimum": 0
+        },
+        "base": {
+          "type": "number",
+          "minimum": 0
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "scenarios_or_null": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scenarios"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "money_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_hours",
+        "total_usd",
+        "automatable_hours_hypothesis",
+        "automatable_usd_hypothesis"
+      ],
+      "properties": {
+        "total_hours": {
+          "$ref": "#/$defs/scenarios"
+        },
+        "total_usd": {
+          "$ref": "#/$defs/scenarios"
+        },
+        "automatable_hours_hypothesis": {
+          "$ref": "#/$defs/scenarios"
+        },
+        "automatable_usd_hypothesis": {
+          "$ref": "#/$defs/scenarios"
+        }
+      }
+    },
+    "money_block_or_null": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/money_block"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "quote_kind",
+        "field",
+        "start",
+        "end",
+        "in_quoted_text",
+        "raw_check",
+        "inventory_check"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "quote_kind": {
+          "enum": [
+            "statement",
+            "identifier"
+          ]
+        },
+        "field": {
+          "enum": [
+            "subject",
+            "own_text",
+            "body"
+          ]
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "in_quoted_text": {
+          "type": "boolean"
+        },
+        "raw_check": {
+          "enum": [
+            "literal",
+            "quoted_printable_decoded"
+          ]
+        },
+        "inventory_check": {
+          "const": "match"
+        },
+        "text_status": {
+          "description": "Present when meter, contract or deal numbers in the text are masked; the checks ran on the original text at the same offsets.",
+          "const": "masked_commercial"
+        }
+      }
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "message_id",
+        "case_id",
+        "candidate_id",
+        "role",
+        "raw_message_id_check",
+        "quote",
+        "quote_status"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message_id": {
+          "type": "string",
+          "pattern": "^<.+>$"
+        },
+        "case_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidate_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "event",
+            "restatement",
+            "no_claim_evidence",
+            "occurrence",
+            "unresolved"
+          ],
+          "description": "The role of the cited message, as the source gives it. Case groups: event, restatement, or no_claim_evidence (path and Message-ID resolved, but none of the case's claims is in it); never rewritten to unresolved. Recurring patterns: occurrence."
+        },
+        "raw_message_id_check": {
+          "const": "match"
+        },
+        "quote": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/quote"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote_status": {
+          "enum": [
+            "validated",
+            "none_available",
+            "withheld_privacy"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "quote_status": {
+            "const": "validated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quote": {
+            "$ref": "#/$defs/quote"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "quote": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "rule_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "threshold",
+        "observed",
+        "passed"
+      ],
+      "properties": {
+        "rule": {
+          "enum": [
+            "min_incidents",
+            "min_active_months",
+            "max_single_month_share"
+          ]
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "observed": {
+          "type": "number"
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "opportunity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "opportunity_id",
+        "rank",
+        "rank_tier",
+        "rank_reasons",
+        "name",
+        "description",
+        "category",
+        "source",
+        "confidence",
+        "frequency",
+        "effort",
+        "savings",
+        "participants",
+        "evidence",
+        "shared_evidence",
+        "overlap",
+        "assumptions",
+        "limitations",
+        "unverified"
+      ],
+      "properties": {
+        "opportunity_id": {
+          "$ref": "#/$defs/opportunity_id"
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank_tier": {
+          "enum": [
+            "quantified_monthly",
+            "quantified_window_only",
+            "unquantified"
+          ]
+        },
+        "rank_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "exception_handling",
+            "recurring_process"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "key",
+            "case_ids",
+            "candidate_ids"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "case_group",
+                "process_candidate"
+              ]
+            },
+            "key": {
+              "type": "string"
+            },
+            "case_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "candidate_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "confidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "reasons"
+          ],
+          "properties": {
+            "level": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "frequency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "unit_definition",
+            "unit_caveat",
+            "messages",
+            "threads",
+            "incidents",
+            "active_months",
+            "incidents_by_month",
+            "max_single_month_share",
+            "observation_window",
+            "basis",
+            "rule_results",
+            "monthly_rate",
+            "monthly_rate_status",
+            "monthly_rate_null_reason",
+            "units"
+          ],
+          "properties": {
+            "unit": {
+              "enum": [
+                "incident",
+                "occurrence"
+              ]
+            },
+            "unit_definition": {
+              "type": "string"
+            },
+            "unit_caveat": {
+              "type": "string"
+            },
+            "messages": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "threads": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "incidents": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "active_months": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "incidents_by_month": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^\\d{4}-\\d{2}$"
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "max_single_month_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "observation_window": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mailboxes",
+                "first_month",
+                "last_month",
+                "months"
+              ],
+              "properties": {
+                "mailboxes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "first_month": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "last_month": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "months": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "basis": {
+              "enum": [
+                "curated_sample_lower_bound",
+                "recurrence_detector"
+              ]
+            },
+            "rule_results": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/rule_result"
+              }
+            },
+            "monthly_rate": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "monthly_rate_status": {
+              "enum": [
+                "sufficient",
+                "insufficient"
+              ]
+            },
+            "monthly_rate_null_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "units": {
+              "description": "One entry per counted incident (a case: unit_id is the case_id, messages are its event citations) or occurrence (a thread: unit_id is the thread_id, messages are the cited messages of that thread), with the month it is counted in. Its length is the incidents count and its months add up to incidents_by_month. It lists what was counted; it is not a monthly estimate.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "unit_id",
+                  "month",
+                  "messages"
+                ],
+                "properties": {
+                  "unit_id": {
+                    "type": "string"
+                  },
+                  "month": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}$"
+                  },
+                  "messages": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "path",
+                        "message_id"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "message_id": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "monthly_rate_status": {
+                "const": "insufficient"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "monthly_rate": {
+                "type": "null"
+              },
+              "monthly_rate_null_reason": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "monthly_rate": {
+                "type": "number"
+              },
+              "monthly_rate_null_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        "effort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "per_incident_minutes_total",
+            "activities",
+            "automatable_minutes_hypothesis",
+            "unmapped_tags",
+            "window",
+            "monthly",
+            "monthly_null_reason"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "estimated",
+                "no_applicable_assumption"
+              ]
+            },
+            "per_incident_minutes_total": {
+              "$ref": "#/$defs/scenarios_or_null"
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "activity",
+                  "minutes",
+                  "estimate_type",
+                  "automation_hypothesis_incidents",
+                  "from_tags"
+                ],
+                "properties": {
+                  "activity": {
+                    "$ref": "#/$defs/activity_name"
+                  },
+                  "minutes": {
+                    "$ref": "#/$defs/scenarios"
+                  },
+                  "estimate_type": {
+                    "const": "hypothesis"
+                  },
+                  "automation_hypothesis_incidents": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "from_tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "automatable_minutes_hypothesis": {
+              "$ref": "#/$defs/scenarios_or_null"
+            },
+            "unmapped_tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "window": {
+              "$ref": "#/$defs/money_block_or_null"
+            },
+            "monthly": {
+              "$ref": "#/$defs/money_block_or_null"
+            },
+            "monthly_null_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "savings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "potential",
+            "proven"
+          ],
+          "properties": {
+            "potential": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "basis",
+                "usd_per_month",
+                "usd_window"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "hypothesis",
+                    "not_computable"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                },
+                "usd_per_month": {
+                  "$ref": "#/$defs/scenarios_or_null"
+                },
+                "usd_window": {
+                  "$ref": "#/$defs/scenarios_or_null"
+                }
+              }
+            },
+            "proven": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "usd_per_month"
+              ],
+              "properties": {
+                "status": {
+                  "const": "not_validated"
+                },
+                "usd_per_month": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "mailbox_owner",
+              "domain",
+              "appearances"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "sender",
+                  "recipient"
+                ]
+              },
+              "mailbox_owner": {
+                "type": "boolean"
+              },
+              "domain": {
+                "type": "string",
+                "not": {
+                  "pattern": "@"
+                }
+              },
+              "appearances": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        },
+        "shared_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "message_id",
+              "also_in"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "message_id": {
+                "type": "string"
+              },
+              "also_in": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/opportunity_id"
+                }
+              }
+            }
+          },
+          "description": "Messages this opportunity cites that another opportunity also cites, whatever their role (event, restatement, no_claim_evidence, occurrence). One entry per message, listing the other opportunities. Sharing a message never adds an incident: each incident is a case, and each case belongs to one group."
+        },
+        "overlap": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "opportunity_id",
+              "shared_threads",
+              "counted_in"
+            ],
+            "properties": {
+              "opportunity_id": {
+                "$ref": "#/$defs/opportunity_id"
+              },
+              "shared_threads": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "counted_in": {
+                "$ref": "#/$defs/opportunity_id"
+              }
+            }
+          },
+          "description": "Threads shared between a recurring pattern and the incident threads of a case group. Incident threads are the threads of event citations only; restatements, no_claim_evidence and other context messages never create an overlap, even when they appear in shared_evidence. counted_in names the case group where the shared threads are counted. Two case groups never overlap: their shared messages are in shared_evidence."
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unverified": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "description": "Consolidated automation opportunities. Every hour and dollar figure is a hypothesis; savings.proven is always null; monthly figures exist only where the heuristic frequency rule passes."
+}

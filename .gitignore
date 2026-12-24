@@ -5,3 +5,34 @@ __pycache__/
 .env
 *.egg-info/
 data/cache/
+
+# Aggregated analysis outputs. They hold addresses, display names, subjects and
+# communication graphs from the corpus, so they are not published. They are
+# regenerated locally and checked against data/analysis/manifest.json:
+#   python -m observation_agent.analysis.pipeline --verify
+data/analysis/messages.jsonl
+data/analysis/threads.jsonl
+data/analysis/participants.json
+data/analysis/relationships.json
+data/analysis/subjects.json
+data/analysis/frequency.json
+data/analysis/process_candidates.json
+
+# Reviewer case files. They hold meter, contract and deal numbers (and case ids
+# built from them) that the case claims are checked against, so they stay local;
+# cases.json publishes their content with those numbers masked. Without them the
+# case and opportunity outputs cannot be rebuilt or verified.
+data/manual/opportunity_evidence.csv
+data/manual/opportunity_groups.csv
+
+# Local audit log and state of the governance hooks.
+.claude/audit/*
+!.claude/audit/.gitkeep
+.claude/state/*
+!.claude/state/.gitkeep
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Internal governance proposals; not project deliverables
+output/governance/proposals/

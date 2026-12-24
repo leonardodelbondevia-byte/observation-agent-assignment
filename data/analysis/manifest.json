@@ -1,0 +1,188 @@
+{
+  "code_version": "1-172a080c79f4",
+  "inventory": "inventory.jsonl",
+  "inventory_sha256": "08626ec9c2cbeb5ee2befb8037767ea0efc2ee3afaeb248e05b398fb5833ed2b",
+  "criteria": {
+    "min_occurrences": 3,
+    "min_body_chars": 40,
+    "term_min_threads": 8,
+    "term_min_templates": 3,
+    "term_min_months": 3,
+    "term_min_recurring_templates": 2,
+    "term_max_thread_share": 0.1,
+    "term_max_confidence": "medium",
+    "core_participant_share": 0.5,
+    "stable_participant_share": 0.8,
+    "regular_cadence_max_cv": 0.6,
+    "cadence_min_days": 5,
+    "cadence_interval_unit": "business days (Monday to Friday)",
+    "cadence_bands_max_median_business_days": {
+      "daily": 1.5,
+      "weekly": 7,
+      "every two weeks": 12,
+      "monthly": 26,
+      "every few months": 70
+    },
+    "confidence_levels": "high >= 5 points, medium >= 3, low otherwise"
+  },
+  "extraction_config": {
+    "schema_version": 1,
+    "messages": "unique messages only (canonical copy of each duplicate group)",
+    "entity_fields": [
+      "subject",
+      "own_text"
+    ],
+    "relation_fields": {
+      "deal": "subject + own_text",
+      "contract": "body (quoted spans flagged)"
+    },
+    "flow_fields": "own_text; body only when own_text has no recognised flow (quoted spans flagged)",
+    "flow_cue_pattern": "(?<![a-z])mmbtu(?:'?s)?(?![a-z])|\\bflow(?:s|ed|ing)?\\b[^\\n.?!]{0,60}?\\d(?:[\\d,]*\\d)?(?:\\.\\d+)?",
+    "evidence_statuses": [
+      "observed",
+      "inferred",
+      "hypothesis"
+    ]
+  },
+  "case_config": {
+    "schema_version": 1,
+    "manual_files": {
+      "evidence": "opportunity_evidence.csv",
+      "groups": "opportunity_groups.csv",
+      "effort": "effort_assumptions.csv"
+    },
+    "claim_types": {
+      "meter": "numbers after 'Meter'/'Meters' in case_name (the case's anchor)",
+      "volume_mmbtu": "numbers followed by MMBtu in documented_issue",
+      "identifier": "standalone 5-9 digit numbers in documented_issue, requested_action and outcome",
+      "date": "listed as not_checked in this schema version"
+    },
+    "short_number_digits": 4,
+    "restatement_min_chars": 40,
+    "claim_confidence": {
+      "high": "found in the sender's own text with a label, unit or matching extraction",
+      "medium": "found in the sender's own text as a literal number of 5+ digits or a formatted volume",
+      "low": "found only in quoted text, or only as a short literal number"
+    },
+    "support_status": {
+      "supported": "every checkable claim found in own text at medium or high confidence, no volume conflict",
+      "partially_supported": "some claim quoted-only, low confidence, not found, or in volume conflict",
+      "inconclusive": "a citation unresolved, no anchor meter found, or no checkable claim"
+    },
+    "context_links": "thread neighbours, same-meter messages (own text only), process candidates, case overlaps: never evidence"
+  },
+  "manual_inputs": {
+    "opportunity_evidence.csv": "af8bc70f7a5eb20c84f0db39571189bf03ddaebc6fe0fe133848a2cc3c0aa563",
+    "opportunity_groups.csv": "8568a101330de3036c54edc692f90fd01a0b6fb236ed8745e11760021326b6d0",
+    "effort_assumptions.csv": "54fafdf3c599c9b71cc21aa606a228d9caa2af8506b92d089abb8ae2de10d484"
+  },
+  "opportunity_config": {
+    "hourly_rate_usd": 85,
+    "rounding": "exact Decimal arithmetic; hours and dollars rounded once, at output, to 2 places with ROUND_HALF_UP; dollars come from exact hours, so displayed hours x 85 can differ from displayed dollars by a few cents; totals are rounded sums of exact values",
+    "frequency_rule": {
+      "kind": "heuristic",
+      "min_incidents": 6,
+      "min_active_months": 6,
+      "max_single_month_share": 0.5,
+      "rationale": {
+        "kind": "configurable rules of thumb, not statistical criteria; change them here without touching the logic",
+        "min_incidents": "fewer incidents give no stable average",
+        "min_active_months": "a monthly rate needs incidents spread over time",
+        "max_single_month_share": "a single burst is not a rate"
+      }
+    },
+    "effort_source": "data/manual/effort_assumptions.csv (every row estimate_type 'hypothesis')",
+    "automation_mapping": {
+      "status": "hypothesis",
+      "limitation": "a reviewer tag such as 'detect_missing_deal' marks an activity as a candidate for automation; the tag prefix does not prove that the activity can be automated, and no automation rate is applied, so automatable effort is an upper bound",
+      "prefix_to_activity": {
+        "extract": "triage",
+        "detect": "triage",
+        "classify": "triage",
+        "flag": "triage",
+        "consolidate": "triage",
+        "maintain": "triage",
+        "validate": "validation",
+        "compare": "validation",
+        "match": "validation",
+        "reconcile": "validation",
+        "prepare": "request_preparation",
+        "track": "follow_up",
+        "monitor": "follow_up",
+        "verify": "follow_up",
+        "coordinate": "follow_up"
+      }
+    },
+    "candidate_filter": {
+      "kinds": [
+        "recurring_subject_template",
+        "repeated_body_template"
+      ],
+      "min_confidence": "medium",
+      "operational_terms": [
+        "actuals",
+        "capacity",
+        "deal",
+        "est",
+        "meter",
+        "nom",
+        "nomination",
+        "report",
+        "schedule"
+      ],
+      "merge": "candidates with the same label become one opportunity",
+      "excluded": "excluded candidates are listed by candidate_id and reason only; their labels are not published",
+      "effort": "no effort assumption applies to recurring processes, so they are never quantified"
+    },
+    "quote_selection": {
+      "max_chars": 200,
+      "order": "own text before quoted text; a statement (3+ words) before an identifier; longest first",
+      "trim": "surrounding whitespace is removed; offsets are adjusted",
+      "raw_check": "the quote must appear in the raw file read as text, or after quoted-printable decoding",
+      "candidate_quotes": "the subject header of the cited message, if it passes every check"
+    },
+    "privacy": {
+      "protection": "partial",
+      "statement": "an automatic check, not anonymization: it cannot catch people named only in bodies, nicknames, lone surnames or spellings that differ from the headers; quotes it flags are withheld",
+      "name_sources": [
+        "X-From, X-To, X-cc and X-bcc display names in the raw files (Lotus 'Name/OU' forms included)",
+        "first.last local parts of every sender and recipient address"
+      ],
+      "block_rules": [
+        "email_address",
+        "phone_number",
+        "attested_name_pair"
+      ],
+      "review_rules": [
+        "name_like_pair",
+        "first_name_token"
+      ],
+      "exempt": "month and weekday names; tokens in non_person_tokens",
+      "non_person_tokens": {
+        "sitara": "deal capture system named in the corpus",
+        "unify": "scheduling system named in the corpus"
+      },
+      "withheld_manually": [],
+      "participants": "role, mailbox-owner flag and domain only; a domain with fewer than 2 addresses is 'other_domain'"
+    }
+  },
+  "raw_corpus_checked": true,
+  "outputs": {
+    "messages.jsonl": "b58656e3ade5f64d2fdde8bb55486f3d36827718f44082f12f66dc03b91e7bbd",
+    "threads.jsonl": "012668c2b5aac4e35442abed54acb8fa1c5d2b94b8e869e9c24a1568dbe354d2",
+    "participants.json": "dfaf3a1bd72e38803c8149aed64fecaa90c9786bb9d8b9a963848a5f0800936a",
+    "relationships.json": "3754b734714957a5c179db1ef518ccc1df5368035206fbfbcbf65504867b0ded",
+    "subjects.json": "e74d6054b5fdf7dc84b10fa4221aa20d559404128b124b504208377a4de8324b",
+    "frequency.json": "734d0fcbd3f68dcc86e28eb606a21eaf77a9e07ed33faf5fa3f2f36e4b999b1c",
+    "process_candidates.json": "bf8d052a7b7635f11df0446c9af989edd38b6480decbe5effa5fcbbfa444b6e1",
+    "summary.json": "963967c3c363856722f24fc7bfd3563a5ce48873690c6c953fea247cfcfef591",
+    "report.md": "e037c88a6832b58229a5bd2387578a37a4a06df7aa726583a6853abbe9eb8862",
+    "extractions.jsonl": "361bc5d38c2fb66592aa73c398ca9aaa4ee243b94b3a5f529efeac9130a5a174",
+    "flow_review.jsonl": "fa9aea0f860b22f87610ae3e2d53a0371c8f982aec20bbddf6b1b3f259d82015",
+    "extraction_summary.json": "dcdd08375f9e473970d0ae1e34410f7ade4ccb02f8d340319ba85cae3e26baee",
+    "cases.json": "a9d856555a7931e6f0ca965443fa0e1489767c97de04cfc70fef2881e8389dc6",
+    "case_links.jsonl": "c9d42a88565b1f6f70465e8181e5dec5d3531310dad1e6cb7cf51c83a35e6201",
+    "case_summary.json": "6c1541a860e60fdb1047435619dd8ce267e4a8095fdb67f5fa1124ed0f9827d9",
+    "opportunities.json": "2b417799a15deb6b598481b0be323354475445d3b0d7c850b88830e4fbca133e"
+  }
+}

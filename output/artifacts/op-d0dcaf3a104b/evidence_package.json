@@ -1,0 +1,909 @@
+{
+  "schema_version": 1,
+  "package_type": "evidence_package",
+  "opportunity": {
+    "opportunity_id": "op-d0dcaf3a104b",
+    "name": "Contract deal coverage",
+    "rank": 2,
+    "rank_tier": "quantified_window_only",
+    "rank_reasons": [
+      "tier: quantified_window_only",
+      "base potential window value (hypothesis): 410.83 USD",
+      "9 incidents over 5 active months",
+      "frequency rule: insufficient",
+      "6 of 10 cases supported by their cited messages",
+      "confidence: low"
+    ],
+    "category": "exception_handling",
+    "group_key": "contract_deal_coverage",
+    "case_ids": [
+      "hoff_heller",
+      "hughes_1_cmp",
+      "masked_counterparty_m1_m2",
+      "rusk_lone_star",
+      "sarco_lateral_m1",
+      "south_katy",
+      "southern_union_lockhart",
+      "texas_city_m1",
+      "texoma_tejas_m1",
+      "wellhead_meters_m1_m2"
+    ],
+    "confidence": {
+      "level": "low",
+      "reasons": [
+        "incidents come from a curated sample, not a full count",
+        "monthly frequency rule not met",
+        "effort minutes are unvalidated hypotheses"
+      ]
+    },
+    "participants": [
+      {
+        "role": "recipient",
+        "mailbox_owner": false,
+        "domain": "enron.com",
+        "appearances": 24
+      },
+      {
+        "role": "recipient",
+        "mailbox_owner": true,
+        "domain": "enron.com",
+        "appearances": 13
+      },
+      {
+        "role": "sender",
+        "mailbox_owner": false,
+        "domain": "enron.com",
+        "appearances": 14
+      }
+    ]
+  },
+  "selection": {
+    "rule_results": [
+      {
+        "rule": "rank_tiers",
+        "threshold": [
+          "quantified_monthly",
+          "quantified_window_only"
+        ],
+        "observed": "quantified_window_only",
+        "passed": true
+      },
+      {
+        "rule": "effort_status",
+        "threshold": "estimated",
+        "observed": "estimated",
+        "passed": true
+      },
+      {
+        "rule": "min_incidents",
+        "threshold": 3,
+        "observed": 9,
+        "passed": true
+      },
+      {
+        "rule": "min_validated_event_quotes",
+        "threshold": 3,
+        "observed": 10,
+        "passed": true
+      }
+    ],
+    "artifact_kinds": [
+      "email_template",
+      "checklist"
+    ]
+  },
+  "observed_problem": {
+    "finding_type": "reviewer_cases_checked_against_cited_messages",
+    "summary": "10 reviewer cases grouped as 'contract_deal_coverage'. Exception types: contract_transition_and_missing_deal, deal_coverage_gap, deal_effective_date_and_missing_coverage, expired_contract, expired_deal, expired_transport_contract, historical_and_future_coverage_gap, missing_or_inconsistent_deal_and_nomination, partial_deal_coverage.",
+    "exception_types": [
+      {
+        "exception_type": "contract_transition_and_missing_deal",
+        "cases": 1
+      },
+      {
+        "exception_type": "deal_coverage_gap",
+        "cases": 1
+      },
+      {
+        "exception_type": "deal_effective_date_and_missing_coverage",
+        "cases": 1
+      },
+      {
+        "exception_type": "expired_contract",
+        "cases": 1
+      },
+      {
+        "exception_type": "expired_deal",
+        "cases": 2
+      },
+      {
+        "exception_type": "expired_transport_contract",
+        "cases": 1
+      },
+      {
+        "exception_type": "historical_and_future_coverage_gap",
+        "cases": 1
+      },
+      {
+        "exception_type": "missing_or_inconsistent_deal_and_nomination",
+        "cases": 1
+      },
+      {
+        "exception_type": "partial_deal_coverage",
+        "cases": 1
+      }
+    ],
+    "support_status_counts": {
+      "inconclusive": 1,
+      "partially_supported": 3,
+      "supported": 6
+    },
+    "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+    "incidents": 9,
+    "messages": 14,
+    "threads": 13,
+    "active_months": 5,
+    "observation_window": {
+      "mailboxes": [
+        "mailbox_01"
+      ],
+      "first_month": "1999-12",
+      "last_month": "2001-12",
+      "months": 25
+    },
+    "citations": 14,
+    "event_citations": 13,
+    "validated_event_quotes": 10
+  },
+  "reviewer_cases": [
+    {
+      "case_id": "hoff_heller",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "expired_contract",
+      "documented_issue": "36,085 MMBtu flowed after the purchase contract expired; volume booked to Strangers Gas.",
+      "requested_action": "Extend purchase contract, create a new deal and contract, or approve write-off.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "36,085",
+          "manual_value_mmbtu": 36085.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2020.",
+              "message_id": "<1007009.1075854317870.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 36085.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2020."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "hughes_1_cmp",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "expired_transport_contract",
+      "documented_issue": "Gas continued flowing after the EOG transport contract expired; volumes booked to Strangers Gas.",
+      "requested_action": "Obtain a deal to purchase the volumes.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "inconclusive",
+      "support_reasons": [
+        "no_checkable_claims"
+      ],
+      "volume_checks": [],
+      "event_messages": [],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "masked_counterparty_m1_m2",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "contract_transition_and_missing_deal",
+      "documented_issue": "The [withheld] contract ended February 28, 2001; the replacement contract sent to the counterparty remained unsigned. May gas at meters [METER_ID] and [METER_ID] was placed on Strangers Gas, with no May deals identified and payment outstanding.",
+      "requested_action": "Confirm the purchasing counterparty and contract basis, establish the appropriate May deal, and reconcile the supplier payment.",
+      "reviewer_evidence_status": "request_and_proposed_solution",
+      "outcome": "replacement_contract_unsigned_and_may_treatment_unconfirmed",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "weak_match: meter [METER_ID]",
+        "weak_match: meter [METER_ID]"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/85."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "rusk_lone_star",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "partial_deal_coverage",
+      "documented_issue": "30,287 MMBtu flowed across periods only partially covered by three deals.",
+      "requested_action": "Extend some or all deals, create a new deal, or approve write-off.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "volume_conflict: 30,287 MMBtu"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "30,287",
+          "manual_value_mmbtu": 30287.0,
+          "comparison": "conflict",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2012.",
+              "message_id": "<30724065.1075854317684.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 16529.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2012."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "sarco_lateral_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_or_inconsistent_deal_and_nomination",
+      "documented_issue": "No initial deal, later period inconsistency for deal [BUSINESS_ID], and subsequent flow without nomination.",
+      "requested_action": "Create and associate valid deal, correct periods, and address later flow.",
+      "reviewer_evidence_status": "multi_period_history",
+      "outcome": "deal_[BUSINESS_ID]_created_later_period_correction_not_confirmed",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/1090.",
+        "mailbox_01/logistics/1178.",
+        "mailbox_01/logistics/1184.",
+        "mailbox_01/logistics/1506."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "south_katy",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "historical_and_future_coverage_gap",
+      "documented_issue": "September and October volumes lacked confirmed coverage; deal [BUSINESS_ID] was also nearing expiry while gas continued flowing.",
+      "requested_action": "Regularize historical volumes and extend or replace the deal for future production.",
+      "reviewer_evidence_status": "request_and_pending_reply",
+      "outcome": "renegotiation_pending",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/2036.",
+        "mailbox_01/logistics/2040."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "southern_union_lockhart",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "expired_deal",
+      "documented_issue": "16 MMBtu flowed after deal [BUSINESS_ID] expired; volume booked to Strangers Gas.",
+      "requested_action": "Extend existing deal, create a new deal, or approve write-off.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "16",
+          "manual_value_mmbtu": 16.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2005."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texas_city_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "deal_coverage_gap",
+      "documented_issue": "1,075 MMBtu flowed in May 2000. Deal [BUSINESS_ID] covered April and resumed June 13, leaving a coverage gap from May 1 through June 12.",
+      "requested_action": "Extend Deal [BUSINESS_ID], create a new deal, or obtain write-off approval.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "1,075",
+          "manual_value_mmbtu": 1075.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2017.",
+              "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 1075.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2017."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texoma_tejas_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "expired_deal",
+      "documented_issue": "11,980 MMBtu flowed from January 1 to 4, 2000 after Deal [BUSINESS_ID] expired on December 31, 1999; volumes were booked to Strangers Gas.",
+      "requested_action": "Extend Deal [BUSINESS_ID], create a new deal, or obtain write-off approval.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "11,980",
+          "manual_value_mmbtu": 11980.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/2002.",
+              "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 11980.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2002."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "wellhead_meters_m1_m2",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "deal_effective_date_and_missing_coverage",
+      "documented_issue": "Meter [METER_ID] began flowing one day before Deal [BUSINESS_ID] became effective; the deal was extended to cover February 10. Meter [METER_ID] had February flow despite Deal [BUSINESS_ID] covering only January, and was temporarily placed on Strangers Gas pending contract review.",
+      "requested_action": "Validate deal effective dates against meter flow, establish valid coverage for meter [METER_ID], and arrange the required accounting treatment.",
+      "reviewer_evidence_status": "two_meter_exceptions_one_corrected_one_pending",
+      "outcome": "meter_[METER_ID]_extension_confirmed_meter_[METER_ID]_pending",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "partially_supported",
+      "support_reasons": [
+        "weak_match: meter [METER_ID]",
+        "weak_match: meter [METER_ID]",
+        "found_quoted_only: identifier [BUSINESS_ID]",
+        "found_quoted_only: identifier [BUSINESS_ID]"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/899."
+      ],
+      "restatement_messages": []
+    }
+  ],
+  "proposed_action": {
+    "status": "proposal",
+    "basis": "the handling activities and minutes come from data/manual/effort_assumptions.csv (hypotheses); the activity of each reviewer tag comes from the prefix mapping in opportunities.json (hypothesis); the requested actions are reviewer assertions about the cited messages",
+    "activities": [
+      {
+        "activity": "triage",
+        "purpose": "Identify exception meter period and volume",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 15
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "classify",
+          "detect_contract_transition_gap",
+          "detect_coverage_gap",
+          "detect_coverage_gaps",
+          "detect_flow_without_nomination",
+          "detect_historical_gap",
+          "detect_missing_coverage",
+          "detect_missing_deal",
+          "extract_and_validate",
+          "extract_volumes",
+          "maintain_meter_history"
+        ],
+        "automation_hypothesis_incidents": 8
+      },
+      {
+        "activity": "validation",
+        "purpose": "Check contract deal validity and coverage",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 20
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "compare_deal_effective_periods",
+          "compare_deal_periods",
+          "compare_flow_and_deal_dates",
+          "compare_flow_and_deal_effective_dates",
+          "validate_contract_period",
+          "validate_counterparty",
+          "validate_periods"
+        ],
+        "automation_hypothesis_incidents": 7
+      },
+      {
+        "activity": "request_preparation",
+        "purpose": "Prepare structured request for human review",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 15
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "prepare_extension_or_writeoff_request",
+          "prepare_extension_request",
+          "prepare_request"
+        ],
+        "automation_hypothesis_incidents": 5
+      },
+      {
+        "activity": "follow_up",
+        "purpose": "Check replies pending actions and resolution evidence",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 20
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "monitor_contract_execution",
+          "monitor_deal_expiry",
+          "monitor_upcoming_expiry",
+          "track_accounting_arrangement",
+          "track_approval",
+          "track_dependencies",
+          "track_invoice_and_payment",
+          "track_resolution"
+        ],
+        "automation_hypothesis_incidents": 9
+      }
+    ],
+    "unmapped_tags": []
+  },
+  "estimates": {
+    "status": "hypothesis",
+    "scope_statement": "Every hour and dollar figure is a hypothesis built from unvalidated effort assumptions and a curated case sample. Automatable effort is an upper bound, not a realized saving. No proven saving is reported. Monthly figures appear only where the heuristic frequency rule passes.",
+    "hourly_rate_usd": 85,
+    "rounding": "exact Decimal arithmetic; hours and dollars rounded once, at output, to 2 places with ROUND_HALF_UP; dollars come from exact hours, so displayed hours x 85 can differ from displayed dollars by a few cents; totals are rounded sums of exact values",
+    "unit": "incident",
+    "unit_definition": "one reviewer case with at least one resolved event citation, dated by its earliest event message",
+    "unit_caveat": "a definition over the curated sample; it does not establish that each case is an independent operational incident",
+    "incidents": 9,
+    "incidents_by_month": {
+      "2000-03": 1,
+      "2000-05": 1,
+      "2000-12": 5,
+      "2001-01": 1,
+      "2001-08": 1
+    },
+    "frequency_rule_results": [
+      {
+        "rule": "min_incidents",
+        "threshold": 6,
+        "observed": 9,
+        "passed": true
+      },
+      {
+        "rule": "min_active_months",
+        "threshold": 6,
+        "observed": 5,
+        "passed": false
+      },
+      {
+        "rule": "max_single_month_share",
+        "threshold": 0.5,
+        "observed": 0.5556,
+        "passed": false
+      }
+    ],
+    "monthly_rate": null,
+    "monthly_rate_status": "insufficient",
+    "monthly_rate_null_reason": "5 active months < 6; 55.56% of incidents fall in 2000-12 (> 50.0%)",
+    "per_incident_minutes_total": {
+      "low": 20,
+      "base": 40,
+      "high": 70
+    },
+    "window_minutes_total": {
+      "low": 180,
+      "base": 360,
+      "high": 630
+    },
+    "automatable_minutes_hypothesis": {
+      "low": 145,
+      "base": 290,
+      "high": 515
+    },
+    "window": {
+      "total_hours": {
+        "low": 3.0,
+        "base": 6.0,
+        "high": 10.5
+      },
+      "total_usd": {
+        "low": 255.0,
+        "base": 510.0,
+        "high": 892.5
+      },
+      "automatable_hours_hypothesis": {
+        "low": 2.42,
+        "base": 4.83,
+        "high": 8.58
+      },
+      "automatable_usd_hypothesis": {
+        "low": 205.42,
+        "base": 410.83,
+        "high": 729.58
+      }
+    },
+    "monthly": null,
+    "monthly_null_reason": "frequency insufficient; no monthly value is computed",
+    "savings_potential": {
+      "status": "hypothesis",
+      "basis": "automatable effort; upper bound; no automation or realization rate applied",
+      "usd_per_month": null,
+      "usd_window": {
+        "low": 205.42,
+        "base": 410.83,
+        "high": 729.58
+      }
+    },
+    "savings_proven": {
+      "status": "not_validated",
+      "usd_per_month": null
+    }
+  },
+  "assumptions": [
+    "each case with a resolved event citation is one incident",
+    "every incident needs all four handling activities in effort_assumptions.csv",
+    "minutes per activity are the hypothesis values in effort_assumptions.csv",
+    "85 USD per hour, blended"
+  ],
+  "limitations": [
+    "the cases are a reviewer's curated sample, so counts are a lower bound of documented incidents, not a full count",
+    "a definition over the curated sample; it does not establish that each case is an independent operational incident",
+    "window figures add up the documented incidents; they are not a monthly rate",
+    "the tag-to-activity mapping is a hypothesis: a tag prefix does not prove an activity can be automated",
+    "automatable effort is an upper bound; no automation or realization rate is applied",
+    "the artifact is a proposed draft built only from this evidence package; it does not describe an existing procedure, names no owner and sets no deadline",
+    "reviewer text is the reviewer's summary of the cited messages; only its meters, MMBtu volumes and identifiers were checked, and outcomes were never machine-verified",
+    "the package covers the curated cases of one mailbox folder, not every exception in the company"
+  ],
+  "unverified": [
+    "actual handling time per incident",
+    "whether the requested actions and approvals happened",
+    "the share of the work that automation would remove",
+    "how many similar incidents the archive holds outside the curated sample"
+  ],
+  "citations": [
+    {
+      "citation_id": "c01",
+      "path": "mailbox_01/logistics/2020.",
+      "message_id": "<1007009.1075854317870.JavaMail.evans@thyme>",
+      "case_id": "hoff_heller",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c02",
+      "path": "mailbox_01/logistics/2027.",
+      "message_id": "<22301080.1075854318028.JavaMail.evans@thyme>",
+      "case_id": "hughes_1_cmp",
+      "candidate_id": null,
+      "role": "no_claim_evidence",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c03",
+      "path": "mailbox_01/logistics/85.",
+      "message_id": "<29885631.1075840434103.JavaMail.evans@thyme>",
+      "case_id": "masked_counterparty_m1_m2",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "has not yet executed and returned",
+        "quote_kind": "statement",
+        "field": "body",
+        "start": 862,
+        "end": 895,
+        "in_quoted_text": true,
+        "raw_check": "literal",
+        "inventory_check": "match"
+      }
+    },
+    {
+      "citation_id": "c04",
+      "path": "mailbox_01/logistics/2012.",
+      "message_id": "<30724065.1075854317684.JavaMail.evans@thyme>",
+      "case_id": "rusk_lone_star",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    },
+    {
+      "citation_id": "c05",
+      "path": "mailbox_01/logistics/1090.",
+      "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+      "case_id": "sarco_lateral_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 254,
+        "end": 264,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c06",
+      "path": "mailbox_01/logistics/1178.",
+      "message_id": "<29023642.1075854132882.JavaMail.evans@thyme>",
+      "case_id": "sarco_lateral_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "deal # [BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 1191,
+        "end": 1204,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c07",
+      "path": "mailbox_01/logistics/1184.",
+      "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+      "case_id": "sarco_lateral_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "deal # [BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 2142,
+        "end": 2155,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c08",
+      "path": "mailbox_01/logistics/1506.",
+      "message_id": "<20236292.1075854140581.JavaMail.evans@thyme>",
+      "case_id": "sarco_lateral_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 51,
+        "end": 61,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c09",
+      "path": "mailbox_01/logistics/2036.",
+      "message_id": "<25383139.1075854318229.JavaMail.evans@thyme>",
+      "case_id": "south_katy",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Deal #[BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 373,
+        "end": 385,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c10",
+      "path": "mailbox_01/logistics/2040.",
+      "message_id": "<7558194.1075854318319.JavaMail.evans@thyme>",
+      "case_id": "south_katy",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Deal #[BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 801,
+        "end": 813,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c11",
+      "path": "mailbox_01/logistics/2005.",
+      "message_id": "<5255670.1075854317519.JavaMail.evans@thyme>",
+      "case_id": "southern_union_lockhart",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Deal #[BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 92,
+        "end": 104,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c12",
+      "path": "mailbox_01/logistics/2017.",
+      "message_id": "<12468396.1075854317803.JavaMail.evans@thyme>",
+      "case_id": "texas_city_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Deal #[BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 233,
+        "end": 245,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c13",
+      "path": "mailbox_01/logistics/2002.",
+      "message_id": "<19364831.1075854317450.JavaMail.evans@thyme>",
+      "case_id": "texoma_tejas_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Deal #[BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 267,
+        "end": 279,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c14",
+      "path": "mailbox_01/logistics/899.",
+      "message_id": "<9696391.1075854126488.JavaMail.evans@thyme>",
+      "case_id": "wellhead_meters_m1_m2",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "none_available",
+      "quote": null
+    }
+  ],
+  "shared_evidence": [
+    {
+      "path": "mailbox_01/logistics/1090.",
+      "message_id": "<28084003.1075854130881.JavaMail.evans@thyme>",
+      "also_in": [
+        "op-dd59952ffae0"
+      ]
+    },
+    {
+      "path": "mailbox_01/logistics/1184.",
+      "message_id": "<31779246.1075854133015.JavaMail.evans@thyme>",
+      "also_in": [
+        "op-dd59952ffae0"
+      ]
+    }
+  ],
+  "sources": {
+    "data/analysis/cases.json": "a9d856555a7931e6f0ca965443fa0e1489767c97de04cfc70fef2881e8389dc6",
+    "data/analysis/manifest.json": "8e8ad6acec41e51254cf55a7b5023ab7841e380e5ebafb8fed6833b13cb2dda8",
+    "data/analysis/opportunities.json": "2b417799a15deb6b598481b0be323354475445d3b0d7c850b88830e4fbca133e",
+    "data/manual/effort_assumptions.csv": "54fafdf3c599c9b71cc21aa606a228d9caa2af8506b92d089abb8ae2de10d484"
+  }
+}

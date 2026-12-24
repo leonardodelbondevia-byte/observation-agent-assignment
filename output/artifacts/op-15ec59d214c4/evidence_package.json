@@ -1,0 +1,931 @@
+{
+  "schema_version": 1,
+  "package_type": "evidence_package",
+  "opportunity": {
+    "opportunity_id": "op-15ec59d214c4",
+    "name": "Uncovered volume and writeoff",
+    "rank": 1,
+    "rank_tier": "quantified_window_only",
+    "rank_reasons": [
+      "tier: quantified_window_only",
+      "base potential window value (hypothesis): 524.17 USD",
+      "11 incidents over 5 active months",
+      "frequency rule: insufficient",
+      "11 of 11 cases supported by their cited messages",
+      "confidence: low"
+    ],
+    "category": "exception_handling",
+    "group_key": "uncovered_volume_and_writeoff",
+    "case_ids": [
+      "brown_common_point_m1",
+      "butane_m1",
+      "decker_m1",
+      "el_campo_m1",
+      "four_square_m1",
+      "hpl_m1",
+      "hungerford_m1",
+      "mt_belvieu_m1",
+      "pasadena_m1",
+      "tatton_m1",
+      "texoma_gsu_m1"
+    ],
+    "confidence": {
+      "level": "low",
+      "reasons": [
+        "incidents come from a curated sample, not a full count",
+        "monthly frequency rule not met",
+        "effort minutes are unvalidated hypotheses"
+      ]
+    },
+    "participants": [
+      {
+        "role": "recipient",
+        "mailbox_owner": false,
+        "domain": "enron.com",
+        "appearances": 19
+      },
+      {
+        "role": "recipient",
+        "mailbox_owner": true,
+        "domain": "enron.com",
+        "appearances": 10
+      },
+      {
+        "role": "sender",
+        "mailbox_owner": false,
+        "domain": "enron.com",
+        "appearances": 12
+      }
+    ]
+  },
+  "selection": {
+    "rule_results": [
+      {
+        "rule": "rank_tiers",
+        "threshold": [
+          "quantified_monthly",
+          "quantified_window_only"
+        ],
+        "observed": "quantified_window_only",
+        "passed": true
+      },
+      {
+        "rule": "effort_status",
+        "threshold": "estimated",
+        "observed": "estimated",
+        "passed": true
+      },
+      {
+        "rule": "min_incidents",
+        "threshold": 3,
+        "observed": 11,
+        "passed": true
+      },
+      {
+        "rule": "min_validated_event_quotes",
+        "threshold": 3,
+        "observed": 12,
+        "passed": true
+      }
+    ],
+    "artifact_kinds": [
+      "sop",
+      "checklist"
+    ]
+  },
+  "observed_problem": {
+    "finding_type": "reviewer_cases_checked_against_cited_messages",
+    "summary": "11 reviewer cases grouped as 'uncovered_volume_and_writeoff'. Exception types: isolated_uncovered_flow, missing_deal, missing_deal_and_historical_volume_coverage, missing_deal_and_tracking_setup, missing_deal_invoice_and_allocation_mismatch, missing_deal_or_writeoff_approval, new_meter_startup_flow, uncovered_verified_flow, unresolved_historical_volume.",
+    "exception_types": [
+      {
+        "exception_type": "isolated_uncovered_flow",
+        "cases": 1
+      },
+      {
+        "exception_type": "missing_deal",
+        "cases": 3
+      },
+      {
+        "exception_type": "missing_deal_and_historical_volume_coverage",
+        "cases": 1
+      },
+      {
+        "exception_type": "missing_deal_and_tracking_setup",
+        "cases": 1
+      },
+      {
+        "exception_type": "missing_deal_invoice_and_allocation_mismatch",
+        "cases": 1
+      },
+      {
+        "exception_type": "missing_deal_or_writeoff_approval",
+        "cases": 1
+      },
+      {
+        "exception_type": "new_meter_startup_flow",
+        "cases": 1
+      },
+      {
+        "exception_type": "uncovered_verified_flow",
+        "cases": 1
+      },
+      {
+        "exception_type": "unresolved_historical_volume",
+        "cases": 1
+      }
+    ],
+    "support_status_counts": {
+      "supported": 11
+    },
+    "support_scope": "support_status describes only whether the checkable claims of this case were found in the cited messages. It does not prove the process, does not mean the requested action was completed, and does not confirm the manually entered outcome.",
+    "incidents": 11,
+    "messages": 12,
+    "threads": 12,
+    "active_months": 5,
+    "observation_window": {
+      "mailboxes": [
+        "mailbox_01"
+      ],
+      "first_month": "1999-12",
+      "last_month": "2001-12",
+      "months": 25
+    },
+    "citations": 12,
+    "event_citations": 12,
+    "validated_event_quotes": 12
+  },
+  "reviewer_cases": [
+    {
+      "case_id": "brown_common_point_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_deal_or_writeoff_approval",
+      "documented_issue": "203 MMBtu across several flow dates from March 1999 through July 2000 were booked to Strangers Gas.",
+      "requested_action": "Provide a deal to record the volumes or approve write-off to Unaccounted for Gas.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "203",
+          "manual_value_mmbtu": 203.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1346.",
+              "message_id": "<15252818.1075854136881.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 203.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/1346."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "butane_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_deal",
+      "documented_issue": "3,962 MMBtu flowed on September 5 and 6, 1999 without a deal at the meter in the adjacent months; volumes were booked to Strangers Gas.",
+      "requested_action": "Provide a deal or approve write-off to Unaccounted for Gas.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "3,962",
+          "manual_value_mmbtu": 3962.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1988.",
+              "message_id": "<16987616.1075854317126.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 3962.0,
+              "total_basis": "stated"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/1988."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "decker_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "new_meter_startup_flow",
+      "documented_issue": "18 MMBtu flowed on January 25, 2000 and was booked to Strangers Gas. The meter became effective on January 1, and the sender suggested startup may have caused the flow.",
+      "requested_action": "Obtain write-off approval and verify the cause of the startup flow.",
+      "reviewer_evidence_status": "direct_request_with_proposed_cause",
+      "outcome": "approval_not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "18",
+          "manual_value_mmbtu": 18.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2014."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "el_campo_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_deal",
+      "documented_issue": "2,164 MMBtu flowed during September 1999 with no deals attached and was booked to Strangers Gas.",
+      "requested_action": "Provide a deal for the volumes or approve write-off to Unaccounted for Gas.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "2,164",
+          "manual_value_mmbtu": 2164.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1985.",
+              "message_id": "<24914201.1075854317057.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 2164.0,
+              "total_basis": "computed"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/1985."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "four_square_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_deal_invoice_and_allocation_mismatch",
+      "documented_issue": "Four Square invoiced 1,654 units for May 2001 at 4.825, but no May deal was found in Unify and the gas was pathed to Strangers Gas. The supplier reported non-payment.",
+      "requested_action": "Confirm whether HPLC purchased the gas, identify the correct counterparty and deal, and reconcile the invoice and allocation.",
+      "reviewer_evidence_status": "unresolved_question",
+      "outcome": "purchase_and_payment_status_unconfirmed",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 1 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [],
+      "event_messages": [
+        "mailbox_01/logistics/29."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "hpl_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_deal_and_historical_volume_coverage",
+      "documented_issue": "66,833 MMBtu for January through June 1999 were booked to Strangers Gas because no deal was available. The message also states that Deal [BUSINESS_ID] expired on December 31, 1999, a date inconsistent with the described production period.",
+      "requested_action": "Establish a valid deal for the historical volumes or obtain write-off authorization; verify the conflicting dates.",
+      "reviewer_evidence_status": "direct_request_with_date_inconsistency",
+      "outcome": "deal_or_writeoff_not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "66,833",
+          "manual_value_mmbtu": 66833.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/1973."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "hungerford_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "uncovered_verified_flow",
+      "documented_issue": "10 MMBtu flowed on June 16, 1999; Gas Measurement verified the flow and no deals were present for the adjacent months. The volume was booked to Strangers Gas.",
+      "requested_action": "Obtain approval to write off the volume to Unaccounted for Gas Loss.",
+      "reviewer_evidence_status": "direct_writeoff_request",
+      "outcome": "approval_not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "10",
+          "manual_value_mmbtu": 10.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2024."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "mt_belvieu_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "isolated_uncovered_flow",
+      "documented_issue": "15 MMBtu flowed on May 31, 2000 and was booked to Strangers Gas; this was the only flow reported for the meter during the stated period.",
+      "requested_action": "Obtain approval to write off the volume to Unaccounted for Gas.",
+      "reviewer_evidence_status": "direct_writeoff_request",
+      "outcome": "approval_not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "15",
+          "manual_value_mmbtu": 15.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2006."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "pasadena_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_deal",
+      "documented_issue": "1,613 MMBtu flowed on November 10 and 11, 1999 without a deal at the meter in the adjacent months; volumes were booked to Strangers Gas.",
+      "requested_action": "Provide a deal or approve write-off to Unaccounted for Gas.",
+      "reviewer_evidence_status": "direct_request",
+      "outcome": "not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "1,613",
+          "manual_value_mmbtu": 1613.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/2013."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "tatton_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "missing_deal_and_tracking_setup",
+      "documented_issue": "9 MMBtu flowed on August 1, 1999 and was booked to Strangers Gas. A later message says meter [METER_ID] was added to deal [BUSINESS_ID] without deal volume so Volume Management could assign a Track ID.",
+      "requested_action": "Assign the Track ID and resolve the historical volume through a valid deal or approved write-off.",
+      "reviewer_evidence_status": "request_and_followup",
+      "outcome": "tracking_setup_confirmed_final_volume_resolution_not_confirmed",
+      "outcome_claims_completion": true,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 3 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "9",
+          "manual_value_mmbtu": 9.0,
+          "comparison": "no_extraction",
+          "extracted": []
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/188.",
+        "mailbox_01/logistics/2033."
+      ],
+      "restatement_messages": []
+    },
+    {
+      "case_id": "texoma_gsu_m1",
+      "finding_type": "reviewer_assertion",
+      "exception_type": "unresolved_historical_volume",
+      "documented_issue": "1,703 MMBtu flowed on January 5, 1999 and was booked to Strangers Gas.",
+      "requested_action": "Obtain approval to write off the volume to Unaccounted for Gas Loss.",
+      "reviewer_evidence_status": "direct_writeoff_request",
+      "outcome": "approval_not_confirmed",
+      "outcome_claims_completion": false,
+      "outcome_machine_verified": false,
+      "support_status": "supported",
+      "support_reasons": [
+        "all 2 checkable claim(s) found in the sender's own text"
+      ],
+      "volume_checks": [
+        {
+          "manual_value": "1,703",
+          "manual_value_mmbtu": 1703.0,
+          "comparison": "consistent",
+          "extracted": [
+            {
+              "path": "mailbox_01/logistics/1499.",
+              "message_id": "<24627055.1075854140391.JavaMail.evans@thyme>",
+              "total_volume_mmbtu": 1703.0,
+              "total_basis": "stated"
+            }
+          ]
+        }
+      ],
+      "event_messages": [
+        "mailbox_01/logistics/1499."
+      ],
+      "restatement_messages": []
+    }
+  ],
+  "proposed_action": {
+    "status": "proposal",
+    "basis": "the handling activities and minutes come from data/manual/effort_assumptions.csv (hypotheses); the activity of each reviewer tag comes from the prefix mapping in opportunities.json (hypothesis); the requested actions are reviewer assertions about the cited messages",
+    "activities": [
+      {
+        "activity": "triage",
+        "purpose": "Identify exception meter period and volume",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 15
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "detect_missing_deal",
+          "detect_new_meter_startup_exception",
+          "detect_uncovered_flow",
+          "extract_daily_volumes",
+          "extract_historical_volumes",
+          "extract_meter_date_and_volume",
+          "extract_meter_period_and_volume",
+          "flag_date_inconsistency"
+        ],
+        "automation_hypothesis_incidents": 11
+      },
+      {
+        "activity": "validation",
+        "purpose": "Check contract deal validity and coverage",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 20
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "compare_allocation_and_counterparty",
+          "match_invoice_to_deal",
+          "match_meter_to_deal",
+          "validate_first_flow",
+          "validate_measurement"
+        ],
+        "automation_hypothesis_incidents": 4
+      },
+      {
+        "activity": "request_preparation",
+        "purpose": "Prepare structured request for human review",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 15
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "prepare_reconciliation",
+          "prepare_tracking_request",
+          "prepare_writeoff_request"
+        ],
+        "automation_hypothesis_incidents": 11
+      },
+      {
+        "activity": "follow_up",
+        "purpose": "Check replies pending actions and resolution evidence",
+        "minutes": {
+          "low": 5,
+          "base": 10,
+          "high": 20
+        },
+        "estimate_type": "hypothesis",
+        "from_tags": [
+          "track_approval",
+          "track_payment",
+          "track_signed_approval",
+          "verify_volume_resolution"
+        ],
+        "automation_hypothesis_incidents": 11
+      }
+    ],
+    "unmapped_tags": []
+  },
+  "estimates": {
+    "status": "hypothesis",
+    "scope_statement": "Every hour and dollar figure is a hypothesis built from unvalidated effort assumptions and a curated case sample. Automatable effort is an upper bound, not a realized saving. No proven saving is reported. Monthly figures appear only where the heuristic frequency rule passes.",
+    "hourly_rate_usd": 85,
+    "rounding": "exact Decimal arithmetic; hours and dollars rounded once, at output, to 2 places with ROUND_HALF_UP; dollars come from exact hours, so displayed hours x 85 can differ from displayed dollars by a few cents; totals are rounded sums of exact values",
+    "unit": "incident",
+    "unit_definition": "one reviewer case with at least one resolved event citation, dated by its earliest event message",
+    "unit_caveat": "a definition over the curated sample; it does not establish that each case is an independent operational incident",
+    "incidents": 11,
+    "incidents_by_month": {
+      "2000-08": 1,
+      "2000-11": 1,
+      "2000-12": 6,
+      "2001-01": 2,
+      "2001-10": 1
+    },
+    "frequency_rule_results": [
+      {
+        "rule": "min_incidents",
+        "threshold": 6,
+        "observed": 11,
+        "passed": true
+      },
+      {
+        "rule": "min_active_months",
+        "threshold": 6,
+        "observed": 5,
+        "passed": false
+      },
+      {
+        "rule": "max_single_month_share",
+        "threshold": 0.5,
+        "observed": 0.5455,
+        "passed": false
+      }
+    ],
+    "monthly_rate": null,
+    "monthly_rate_status": "insufficient",
+    "monthly_rate_null_reason": "5 active months < 6; 54.55% of incidents fall in 2000-12 (> 50.0%)",
+    "per_incident_minutes_total": {
+      "low": 20,
+      "base": 40,
+      "high": 70
+    },
+    "window_minutes_total": {
+      "low": 220,
+      "base": 440,
+      "high": 770
+    },
+    "automatable_minutes_hypothesis": {
+      "low": 185,
+      "base": 370,
+      "high": 630
+    },
+    "window": {
+      "total_hours": {
+        "low": 3.67,
+        "base": 7.33,
+        "high": 12.83
+      },
+      "total_usd": {
+        "low": 311.67,
+        "base": 623.33,
+        "high": 1090.83
+      },
+      "automatable_hours_hypothesis": {
+        "low": 3.08,
+        "base": 6.17,
+        "high": 10.5
+      },
+      "automatable_usd_hypothesis": {
+        "low": 262.08,
+        "base": 524.17,
+        "high": 892.5
+      }
+    },
+    "monthly": null,
+    "monthly_null_reason": "frequency insufficient; no monthly value is computed",
+    "savings_potential": {
+      "status": "hypothesis",
+      "basis": "automatable effort; upper bound; no automation or realization rate applied",
+      "usd_per_month": null,
+      "usd_window": {
+        "low": 262.08,
+        "base": 524.17,
+        "high": 892.5
+      }
+    },
+    "savings_proven": {
+      "status": "not_validated",
+      "usd_per_month": null
+    }
+  },
+  "assumptions": [
+    "each case with a resolved event citation is one incident",
+    "every incident needs all four handling activities in effort_assumptions.csv",
+    "minutes per activity are the hypothesis values in effort_assumptions.csv",
+    "85 USD per hour, blended"
+  ],
+  "limitations": [
+    "the cases are a reviewer's curated sample, so counts are a lower bound of documented incidents, not a full count",
+    "a definition over the curated sample; it does not establish that each case is an independent operational incident",
+    "window figures add up the documented incidents; they are not a monthly rate",
+    "the tag-to-activity mapping is a hypothesis: a tag prefix does not prove an activity can be automated",
+    "automatable effort is an upper bound; no automation or realization rate is applied",
+    "the artifact is a proposed draft built only from this evidence package; it does not describe an existing procedure, names no owner and sets no deadline",
+    "reviewer text is the reviewer's summary of the cited messages; only its meters, MMBtu volumes and identifiers were checked, and outcomes were never machine-verified",
+    "the package covers the curated cases of one mailbox folder, not every exception in the company"
+  ],
+  "unverified": [
+    "actual handling time per incident",
+    "whether the requested actions and approvals happened",
+    "the share of the work that automation would remove",
+    "how many similar incidents the archive holds outside the curated sample"
+  ],
+  "citations": [
+    {
+      "citation_id": "c01",
+      "path": "mailbox_01/logistics/1346.",
+      "message_id": "<15252818.1075854136881.JavaMail.evans@thyme>",
+      "case_id": "brown_common_point_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c02",
+      "path": "mailbox_01/logistics/1988.",
+      "message_id": "<16987616.1075854317126.JavaMail.evans@thyme>",
+      "case_id": "butane_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "During the period of 9/5/99 thru 9/6/99, the above meter recorded flow of \n3,962 Mmbtus",
+        "quote_kind": "statement",
+        "field": "own_text",
+        "start": 8,
+        "end": 95,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match"
+      }
+    },
+    {
+      "citation_id": "c03",
+      "path": "mailbox_01/logistics/2014.",
+      "message_id": "<15473661.1075854317729.JavaMail.evans@thyme>",
+      "case_id": "decker_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c04",
+      "path": "mailbox_01/logistics/1985.",
+      "message_id": "<24914201.1075854317057.JavaMail.evans@thyme>",
+      "case_id": "el_campo_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c05",
+      "path": "mailbox_01/logistics/29.",
+      "message_id": "<18508743.1075840432573.JavaMail.evans@thyme>",
+      "case_id": "four_square_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 182,
+        "end": 194,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c06",
+      "path": "mailbox_01/logistics/1973.",
+      "message_id": "<28840489.1075854316785.JavaMail.evans@thyme>",
+      "case_id": "hpl_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Deal #[BUSINESS_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 182,
+        "end": 194,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c07",
+      "path": "mailbox_01/logistics/2024.",
+      "message_id": "<8745252.1075854317959.JavaMail.evans@thyme>",
+      "case_id": "hungerford_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c08",
+      "path": "mailbox_01/logistics/2006.",
+      "message_id": "<16788060.1075854317541.JavaMail.evans@thyme>",
+      "case_id": "mt_belvieu_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c09",
+      "path": "mailbox_01/logistics/2013.",
+      "message_id": "<10214788.1075854317706.JavaMail.evans@thyme>",
+      "case_id": "pasadena_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c10",
+      "path": "mailbox_01/logistics/188.",
+      "message_id": "<16011811.1075840436723.JavaMail.evans@thyme>",
+      "case_id": "tatton_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "meter [METER_ID]",
+        "quote_kind": "identifier",
+        "field": "own_text",
+        "start": 13,
+        "end": 25,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c11",
+      "path": "mailbox_01/logistics/2033.",
+      "message_id": "<25339808.1075854318162.JavaMail.evans@thyme>",
+      "case_id": "tatton_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "Meter #[METER_ID]",
+        "quote_kind": "identifier",
+        "field": "subject",
+        "start": 4,
+        "end": 17,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match",
+        "text_status": "masked_commercial"
+      }
+    },
+    {
+      "citation_id": "c12",
+      "path": "mailbox_01/logistics/1499.",
+      "message_id": "<24627055.1075854140391.JavaMail.evans@thyme>",
+      "case_id": "texoma_gsu_m1",
+      "candidate_id": null,
+      "role": "event",
+      "raw_message_id_check": "match",
+      "quote_status": "validated",
+      "quote": {
+        "text": "On 1/5/99, the above meter recorded flow 1,703 Mmbtus",
+        "quote_kind": "statement",
+        "field": "own_text",
+        "start": 8,
+        "end": 61,
+        "in_quoted_text": false,
+        "raw_check": "literal",
+        "inventory_check": "match"
+      }
+    }
+  ],
+  "shared_evidence": [],
+  "sources": {
+    "data/analysis/cases.json": "a9d856555a7931e6f0ca965443fa0e1489767c97de04cfc70fef2881e8389dc6",
+    "data/analysis/manifest.json": "8e8ad6acec41e51254cf55a7b5023ab7841e380e5ebafb8fed6833b13cb2dda8",
+    "data/analysis/opportunities.json": "2b417799a15deb6b598481b0be323354475445d3b0d7c850b88830e4fbca133e",
+    "data/manual/effort_assumptions.csv": "54fafdf3c599c9b71cc21aa606a228d9caa2af8506b92d089abb8ae2de10d484"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "valid",
+  "errors": [],
+  "checks": {
+    "artifact_lines_privacy_checked": 841,
+    "artifacts_checked": 6,
+    "figures_checked": 146,
+    "packages_checked": 3,
+    "privacy_strings_checked": 2948,
+    "quotes_checked": 31,
+    "quotes_found_in_raw_file": 31,
+    "quotes_with_masked_identifiers": 28,
+    "segments_checked": 3679,
+    "raw_message_id_matches": 41
+  }
+}

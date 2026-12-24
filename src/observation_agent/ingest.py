@@ -8,6 +8,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from observation_agent.corpus_paths import PATH_SCHEME, CorpusPathError, MailboxMap
 from observation_agent.parser import PARSER_VERSION, parse_message
 
 # Bodies above this many characters are flagged as oversized; analysis_text()
@@ -19,6 +20,7 @@ DEFAULT_OUTPUT = Path("data/cache/inventory.jsonl")
 
 _SUBJECT_PREFIX = re.compile(r"^\s*((re|fw|fwd)\s*:\s*)+", re.IGNORECASE)
 _WHITESPACE = re.compile(r"\s+")
+_FOLDER_SEPARATOR = re.compile(r"[\\/]+")
 
 
 def content_key(record: dict) -> str | None:
@@ -80,6 +82,18 @@ def assign_duplicates(records: list[dict]) -> None:
             valid[i]["copies"] = len(members)
 
 
+def neutral_folder(x_folder: str | None) -> str | None:
+    """Last segment of an X-Folder header only.
+
+    The leading segments name the archive's owner; the last one is the folder
+    the message was filed in ("Inbox", "Sent Items", ...).
+    """
+    if not x_folder:
+        return None
+    segments = [s.strip() for s in _FOLDER_SEPARATOR.split(x_folder) if s.strip()]
+    return segments[-1] if segments else None
+
+
 def analysis_text(record: dict, limit: int = OVERSIZED_CHARS) -> str:
     """Text to hand to a model: the sender's own words, capped at `limit` chars.
 
@@ -115,10 +129,12 @@ def ingest(corpus: Path, output: Path) -> dict:
     cache_hits = 0
     processed = 0
 
+    mailboxes = MailboxMap.from_corpus(corpus)
     paths = sorted(p for p in corpus.rglob("*") if p.is_file())
+    # Public paths only from here on: the original directory names stay in memory.
+    public = [mailboxes.public_path(p.relative_to(corpus).as_posix()) for p in paths]
 
-    for path in paths:
-        relative = path.relative_to(corpus).as_posix()
+    for path, relative in zip(paths, public):
 
         try:
             raw = path.read_bytes()
@@ -129,6 +145,7 @@ def ingest(corpus: Path, output: Path) -> dict:
                 cached
                 and cached.get("sha256") == content_hash
                 and cached.get("parser_version") == PARSER_VERSION
+                and cached.get("path_scheme") == PATH_SCHEME
                 and "error" not in cached
             ):
                 record = cached.copy()
@@ -140,14 +157,21 @@ def ingest(corpus: Path, output: Path) -> dict:
             # Derived fields are cheap and depend on ingest-level rules, so they
             # are recomputed every run instead of trusted from the cache.
             # Path first keeps key order identical for fresh and cached records.
-            record = {"path": relative, "mailbox": relative.split("/", 1)[0], **record}
+            mailbox = relative.split("/", 1)[0]
+            record = {"path": relative, "mailbox": mailbox, **record}
+            record["path_scheme"] = PATH_SCHEME
+            # X-Origin names the archive's owner and X-Folder's leading segments
+            # repeat it: keep only the public mailbox and the folder itself.
+            record["x_origin"] = mailbox if record.get("x_origin") else None
+            record["x_folder"] = neutral_folder(record.get("x_folder"))
             record["content_key"] = content_key(record)
             record["oversized"] = record["body_chars"] > OVERSIZED_CHARS
 
             records.append(record)
 
         except (OSError, ValueError) as exc:
-            error = {"path": relative, "error": str(exc)}
+            # The exception type only: OS error messages carry the real file path.
+            error = {"path": relative, "error": type(exc).__name__}
             records.append(error)
             errors.append(error)
 
@@ -186,7 +210,11 @@ def main(argv: list[str] | None = None) -> int:
     if not args.corpus.is_dir():
         parser.error(f"corpus directory not found: {args.corpus}")
 
-    summary = ingest(args.corpus, args.output)
+    try:
+        summary = ingest(args.corpus, args.output)
+    except CorpusPathError as exc:
+        print(f"ingestion stopped: {exc}", file=sys.stderr)
+        return 1
     json.dump(summary, sys.stdout, indent=2)
     sys.stdout.write("\n")
     return 1 if summary["errors"] else 0

@@ -1,7 +1,9 @@
+import re
 from pathlib import Path
 
 import pytest
 
+from observation_agent.corpus_paths import MailboxMap
 from observation_agent.parser import (
     extract_addresses,
     parse_date,
@@ -15,9 +17,9 @@ CORPUS = Path(__file__).resolve().parent.parent / "corpus"
 
 def test_extract_addresses():
     result = extract_addresses(
-        "Lisa Csikos <lisa@example.com>, daren@example.com"
+        "Jordan Sample <jordan@example.com>, casey@example.org"
     )
-    assert result == ["lisa@example.com", "daren@example.com"]
+    assert result == ["jordan@example.com", "casey@example.org"]
 
 
 def test_parse_invalid_date():
@@ -41,12 +43,12 @@ def test_split_own_text_drops_quoted_chain():
     body = (
         "Thanks, done.\n\n"
         " -----Original Message-----\n"
-        "From: \tPena, Matt\nSubject: old\n\nquoted text"
+        "From: \tTester, Sam\nSubject: old\n\nquoted text"
     )
     assert split_own_text(body) == "Thanks, done."
 
     forwarded = (
-        "FYI\n---------------------- Forwarded by Daren J Farmer/HOU/ECT "
+        "FYI\n---------------------- Forwarded by Alex Q Sample/HOU/ECT "
         "on 03/06/2000 ---------------------------\nolder text"
     )
     assert split_own_text(forwarded) == "FYI"
@@ -71,13 +73,36 @@ def test_parse_email_from_bytes(tmp_path):
     assert result["body_chars"] == len("Hello Bob!")
 
 
+_ADDRESS = re.compile(rb"[\w.'+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def with_test_addresses(raw: bytes) -> bytes:
+    """The message with every address replaced, in order of first appearance, by
+    personNN@example.com (RFC 2606), so no real address is written in this file."""
+    seen: dict[bytes, bytes] = {}
+
+    def swap(m):
+        key = m.group().lower()
+        seen.setdefault(key, b"person%02d@example.com" % (len(seen) + 1))
+        return seen[key]
+
+    return _ADDRESS.sub(swap, raw)
+
+
 @pytest.mark.skipif(not CORPUS.is_dir(), reason="corpus not present")
-def test_parse_real_email():
-    result = parse_email(CORPUS / "farmer-d/logistics/611.")
+def test_parse_real_email(tmp_path):
+    # A real message read through the resolver, like every other read of a raw
+    # file, then parsed from a copy whose addresses are fictitious.
+    raw = MailboxMap.from_corpus(CORPUS).real_file(CORPUS, "mailbox_01/logistics/611.").read_bytes()
+    copy = tmp_path / "611."
+    copy.write_bytes(with_test_addresses(raw))
+    result = parse_email(copy)
 
     assert result["subject"] == "Out of the Office"
-    assert result["from"] == ["brenda.herod@enron.com"]
-    assert "lisa.csikos@enron.com" in result["to"]
+    assert result["from"] == ["person01@example.com"]
+    assert "person02@example.com" in result["to"]
+    assert len(result["to"]) == 12
+    assert all(a.endswith("@example.com") for a in result["from"] + result["to"])
     assert result["date"] is not None
     assert "Texas Operations" in result["body"]
     assert len(result["sha256"]) == 64
